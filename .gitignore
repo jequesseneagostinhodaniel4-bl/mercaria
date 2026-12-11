@@ -1,4 +1,3 @@
+__pycache__/
 .env
-tongas.db
-__pycache__
 *.pyc
