@@ -7,7 +7,7 @@
 <input id="u" placeholder="Numero de telefone: Ex: 840000000">
 <input id="p" type="password" placeholder="Senha que o Admin criou">
 <button class="btn-azul" style="width:100%" onclick="login()">ENTRAR</button>
-<p style="font-size:13px;color:#666">Admin: 840000000 / 1234<br>Caixa: 879884258 / 2024<br>Caixa 2: 845669874 / 1111</p>
+<p style="font-size:13px;color:#666">Sem conta? Fala com o Administrador para criar a tua conta.</p>
 <p id="loginErro" style="color:red"></p>
 </div>
 <div id="app" class="hidden">
@@ -30,7 +30,7 @@
 <option value="azul">Azul</option><option value="verde">Verde Escuro</option><option value="roxo">Roxo</option><option value="laranja">Laranja</option><option value="preto">Preto</option><option value="branco">Branco</option>
 </select>
 <div style="margin-top:14px;display:flex;align-items:center;gap:8px">
-<img id="fotoSidebar" src="https://i.pravatar.cc/100?img=12" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+<img id="fotoSidebar" src="https://raw.githubusercontent.com/jequesseneagostinhodaniel4-bi/merceria/main/avatar.jpg" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
 <div><b id="nomeSidebar" style="color:#fff;font-size:13px">Administrador</b><br><small style="color:#aaa" id="cargoSidebar">Administrador</small></div>
 </div>
 <button onclick="abrirPerfil()" style="width:100%;margin-top:10px;padding:8px;border-radius:8px;border:0;background:#fff;color:#0f172a;font-weight:bold;cursor:pointer">Meu Perfil</button>
@@ -51,25 +51,22 @@
 <span id="temaAtual" style="font-size:13px;color:#64748b">Tema atual: Azul</span>
 </div>
 <div class="cards4">
-<div class="card"><div class="card-top"><span>Receita de hoje</span><span class="icone">$</span></div><h2 id="d-receita">24 850 MT</h2><p class="verde">8% face a ontem</p></div>
-<div class="card"><div class="card-top"><span>Vendas</span><span class="icone">Carrinho</span></div><h2 id="d-vendas">132</h2><p class="verde">5% face a ontem</p></div>
-<div class="card"><div class="card-top"><span>Lucro estimado</span><span class="icone">Grafico</span></div><h2 id="d-lucro">5 960 MT</h2><p>Margem de 24%</p></div>
-<div class="card"><div class="card-top"><span>Alertas de stock</span><span class="icone">Caixa</span></div><h2 id="d-alerta">4</h2><p class="vermelho">Requer reposicao</p></div>
+<div class="card"><div class="card-top"><span>Receita de hoje</span><span class="icone">$</span></div><h2 id="d-receita">0 MT</h2><p class="verde">0% face a ontem</p></div>
+<div class="card"><div class="card-top"><span>Vendas</span><span class="icone">Carrinho</span></div><h2 id="d-vendas">0</h2><p class="verde">0% face a ontem</p></div>
+<div class="card"><div class="card-top"><span>Lucro estimado</span><span class="icone">Grafico</span></div><h2 id="d-lucro">0 MT</h2><p>Margem de 24%</p></div>
+<div class="card"><div class="card-top"><span>Alertas de stock</span><span class="icone">Caixa</span></div><h2 id="d-alerta">0</h2><p class="vermelho">Requer reposicao</p></div>
 </div>
 <div class="grid2">
 <div class="card"><h3>Receita - ultimos 7 dias (MT)</h3>
-<svg viewBox="0 0 600 220" style="width:100%;margin-top:10px"><text x="0" y="20">30k</text><text x="0" y="70">20k</text><text x="0" y="120">10k</text><text x="0" y="170">0k</text><polyline points="40,20 120,100 200,95 280,80 360,90 440,60 520,50" fill="none" stroke="#1d4ed8" stroke-width="3"/><polygon points="40,20 120,100 200,95 280,80 360,90 440,60 520,50 520,180 40,180" fill="#dbeafe"/><circle cx="40" cy="20" r="4" fill="#1d4ed8"/><circle cx="120" cy="100" r="4" fill="#1d4ed8"/><circle cx="200" cy="95" r="4" fill="#1d4ed8"/><circle cx="280" cy="80" r="4" fill="#1d4ed8"/><circle cx="360" cy="90" r="4" fill="#1d4ed8"/><circle cx="440" cy="60" r="4" fill="#1d4ed8"/><circle cx="520" cy="50" r="4" fill="#1d4ed8"/><text x="30" y="200">Sab</text><text x="110" y="200">Dom</text><text x="190" y="200">Seg</text><text x="270" y="200">Ter</text><text x="350" y="200">Qua</text><text x="430" y="200">Qui</text><text x="510" y="200">Sex</text></svg></div>
+<svg viewBox="0 0 600 220" style="width:100%;margin-top:10px"><text x="0" y="20">30k</text><text x="0" y="70">20k</text><text x="0" y="120">10k</text><text x="0" y="170">0k</text><polyline points="40,170 120,170 200,170 280,170 360,170 440,170 520,170" fill="none" stroke="#1d4ed8" stroke-width="3"/><polygon points="40,170 120,170 200,170 280,170 360,170 440,170 520,170 520,180 40,180" fill="#dbeafe"/><text x="30" y="200">Sab</text><text x="110" y="200">Dom</text><text x="190" y="200">Seg</text><text x="270" y="200">Ter</text><text x="350" y="200">Qua</text><text x="430" y="200">Qui</text><text x="510" y="200">Sex</text></svg></div>
 <div class="card"><h3>Metodos de pagamento</h3><div style="margin-top:14px">
-<div class="flex-between"><span>Dinheiro</span><b>46%</b></div><div class="barra"><div style="width:46%"></div></div>
-<div class="flex-between"><span>M-Pesa</span><b>32%</b></div><div class="barra"><div style="width:32%"></div></div>
-<div class="flex-between"><span>e-Mola</span><b>13%</b></div><div class="barra"><div style="width:13%"></div></div>
-<div class="flex-between"><span>Cartao</span><b>9%</b></div><div class="barra"><div style="width:9%"></div></div></div></div>
+<div class="flex-between"><span>Dinheiro</span><b>0%</b></div><div class="barra"><div style="width:0%"></div></div>
+<div class="flex-between"><span>M-Pesa</span><b>0%</b></div><div class="barra"><div style="width:0%"></div></div>
+<div class="flex-between"><span>e-Mola</span><b>0%</b></div><div class="barra"><div style="width:0%"></div></div>
+<div class="flex-between"><span>Cartao</span><b>0%</b></div><div class="barra"><div style="width:0%"></div></div></div></div>
 </div>
 <div class="grid3">
-<div class="card"><h3>Produtos mais vendidos</h3><div style="margin-top:12px">
-<div class="flex-between"><span>Arroz 5 kg</span><b>38 un.</b></div><div class="barra"><div style="width:100%"></div></div>
-<div class="flex-between"><span>Oleo 1 L</span><b>31 un.</b></div><div class="barra"><div style="width:82%"></div></div>
-<div class="flex-between"><span>Acucar 1 kg</span><b>27 un.</b></div><div class="barra"><div style="width:70%"></div></div></div></div>
+<div class="card"><h3>Produtos mais vendidos</h3><div style="margin-top:12px"><p>Sem vendas ainda</p></div></div>
 <div class="card"><h3>Stock critico</h3><div id="d-baixo" style="margin-top:12px"></div></div>
 <div class="card"><h3>Ultimas vendas</h3><div id="d-ultimas" style="margin-top:12px"></div></div>
 </div>
@@ -95,7 +92,7 @@
 <div id="sec-func" class="hidden"><div class="topo"><div><h1>Clientes / Funcionarios</h1><p>So Administrador cria contas. Funcionario entra com Numero + Senha e pode mudar Nome, Email, Numero, Senha, Foto</p></div><button class="btn-azul" onclick="abrirAddFunc()">+ Novo Funcionario</button></div><div class="grid" id="listaFunc"></div></div>
 <div id="sec-rel" class="hidden"><div class="topo"><div><h1>Relatorios</h1><p>Vendas, Top Produtos, Por Categoria, Por Equipa, Melhores Horarios, DRE, Fiscal IVA, Inventario</p></div><div><button class="btn-azul" onclick="window.print()">Imprimir / PDF</button> <button class="btn-verde" onclick="exportarExcel()">Exportar Excel</button></div></div>
 <div class="cards4"><div class="card"><b>Vendas Hoje</b><h2 id="r1">0 MT</h2></div><div class="card"><b>N. Vendas</b><h2 id="r2">0</h2></div><div class="card"><b>Lucro Estimado (DRE)</b><h2 id="r3">0 MT</h2></div><div class="card"><b>IVA (16%)</b><h2 id="r4">0 MT</h2></div></div>
-<div class="card"><h3>DRE - Demonstracao de Resultados</h3><p>Receita Total: <b id="dre-receita">0 MT</b> | Custo: <b id="dre-custo">0 MT</b> | IVA: <b id="dre-iva">0 MT</b> | Lucro Liquido: <b id="dre-lucro">0 MT</b> | Mes Anterior: <b id="dre-anterior">0 MT</b></p><p>Melhor Horario de Venda: <b>10h - 12h</b> | Top Produto: <b>Arroz 5 kg</b></p></div><br>
+<div class="card"><h3>DRE - Demonstracao de Resultados</h3><p>Receita Total: <b id="dre-receita">0 MT</b> | Custo: <b id="dre-custo">0 MT</b> | IVA: <b id="dre-iva">0 MT</b> | Lucro Liquido: <b id="dre-lucro">0 MT</b> | Mes Anterior: <b id="dre-anterior">0 MT</b></p><p>Melhor Horario de Venda: <b>-</b> | Top Produto: <b>-</b></p></div><br>
 <div class="card"><table><thead><tr><th>Data</th><th>Itens</th><th>Pagamento</th><th>Total</th></tr></thead><tbody id="tabelaVendas"></tbody></table></div></div>
 <div id="sec-fecho" class="hidden"><div class="topo"><div><h1>Fecho do Dia</h1><p>Fecha o caixa de hoje e imprime o resumo</p></div><button class="btn-azul" onclick="imprimirFecho()">Imprimir Fecho do Dia</button></div>
 <div class="cards4"><div class="card"><b>Total Vendido Hoje</b><h2 id="fecho-total">0 MT</h2></div><div class="card"><b>Dinheiro</b><h2 id="fecho-dinheiro">0 MT</h2></div><div class="card"><b>M-Pesa + e-Mola</b><h2 id="fecho-mpesa">0 MT</h2></div><div class="card"><b>Lucro do Dia</b><h2 id="fecho-lucro" style="color:green">0 MT</h2></div></div>
