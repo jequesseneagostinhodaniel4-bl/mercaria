@@ -1,5 +1,5 @@
-const CACHE = 'mercearia-v3';
-const FILES = ['./','./index.html','./style.css','./app.js','./manifest.json'];
+const CACHE = 'mercearia-v6';
+const FILES = ['./','./index.html','./style.css','./manifest.json'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(()=>{}));
@@ -9,6 +9,16 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 self.addEventListener('fetch', e => {
+  let url = e.request.url;
+  // NÃO mexer no Supabase - deixa passar direto!
+  if(url.includes('supabase.co') || url.includes('supabase')){
+    return;
+  }
+  // Para app.js e index.html - sempre vai buscar o novo na internet
+  if(url.includes('app.js') || url.includes('index.html')){
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    return;
+  }
   if(e.request.mode === 'navigate'){
     e.respondWith(fetch(e.request).then(res => {
       let copia = res.clone();
