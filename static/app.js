@@ -63,3 +63,46 @@ function mudarTema(tema){document.body.setAttribute('data-tema',tema);localStora
 function exportarBackup(){let dados={produtos:produtos,funcs:funcs,vendas:vendas,lotes:lotes,historico:historico,pedidos:pedidos};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dados)],{type:'application/json'}));a.download='mercearia-backup.json';a.click();alert('Backup baixado! Envia este ficheiro para o celular.');}
 function importarBackup(event){let file=event.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=function(e){try{let d=JSON.parse(e.target.result);if(d.produtos)produtos=d.produtos;if(d.funcs)funcs=d.funcs;if(d.vendas)vendas=d.vendas;if(d.lotes)lotes=d.lotes;if(d.historico)historico=d.historico;if(d.pedidos)pedidos=d.pedidos;save();renderTudo();renderDashboardFoto();renderFecho();renderHistorico();alert('Backup importado! Agora o celular tem os mesmos produtos do laptop.');}catch(err){alert('Ficheiro invalido!');}};reader.readAsText(file);event.target.value='';}
 renderDashboardFoto();renderProdutos();
+
+// ===== SINCRONIZAÇÃO AUTOMÁTICA - SUPABASE =====
+const SUPA_URL = "https://jeirdyqkxnzxkpmfkovk.supabase.co";
+const SUPA_KEY = "sb_publishable_3xJwEgbXI_ImI_VMvDnesw_KPMLdXRc";
+let ultimaSync = 0;
+let aSincronizar = false;
+async function salvarNaNuvem(){
+  if(aSincronizar) return;
+  let dados = {produtos:produtos, funcs:funcs, vendas:vendas, lotes:lotes, historico:historico, pedidos:pedidos, updated:Date.now()};
+  try{
+    await fetch(SUPA_URL + "/rest/v1/mercearia_data?id=eq.1", {
+      method: "PATCH",
+      headers: {"apikey": SUPA_KEY, "Authorization": "Bearer "+SUPA_KEY, "Content-Type": "application/json", "Prefer": "return=minimal"},
+      body: JSON.stringify({dados:dados, updated_at: new Date().toISOString()})
+    });
+    ultimaSync = Date.now();
+  }catch(e){}
+}
+async function carregarDaNuvem(){
+  try{
+    let r = await fetch(SUPA_URL + "/rest/v1/mercearia_data?id=eq.1&select=dados", {
+      headers: {"apikey": SUPA_KEY, "Authorization": "Bearer "+SUPA_KEY}
+    });
+    let j = await r.json();
+    if(j && j[0] && j[0].dados && j[0].dados.updated && j[0].dados.updated > ultimaSync){
+      aSincronizar = true;
+      let d = j[0].dados;
+      if(d.produtos) produtos = d.produtos;
+      if(d.funcs) funcs = d.funcs;
+      if(d.vendas) vendas = d.vendas;
+      if(d.lotes) lotes = d.lotes;
+      if(d.historico) historico = d.historico;
+      if(d.pedidos) pedidos = d.pedidos;
+      save(); renderTudo(); renderDashboardFoto(); renderFecho(); renderHistorico();
+      ultimaSync = d.updated || Date.now();
+      aSincronizar = false;
+    }
+  }catch(e){}
+}
+let saveOriginal = save;
+save = function(){ saveOriginal(); salvarNaNuvem(); };
+setInterval(carregarDaNuvem, 3000);
+carregarDaNuvem();
