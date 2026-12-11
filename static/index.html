@@ -10,6 +10,22 @@
 <meta name="apple-mobile-web-app-title" content="Mercearia">
 <link rel="apple-touch-icon" href="icon-192.jpg">
 <link rel="icon" type="image/jpeg" href="icon-192.jpg">
+<style>
+#btnMenu{display:none;width:100%;padding:16px;background:#1d4ed8;color:#fff;border:0;font-size:18px;font-weight:bold;text-align:left;position:sticky;top:0;z-index:99}
+@media (max-width:900px){
+  #btnMenu{display:block}
+  .app-layout{flex-direction:column !important}
+  .sidebar{display:none !important;width:100% !important}
+  .sidebar.mostrar{display:block !important}
+  .main{width:100% !important;padding:10px !important}
+  .cards4{grid-template-columns:1fr 1fr !important}
+  .grid2,.grid3{grid-template-columns:1fr !important}
+  .grid{grid-template-columns:1fr 1fr !important}
+  .layout-caixa{flex-direction:column !important}
+  .topo{flex-direction:column !important}
+  .topo input{width:100% !important}
+}
+</style>
 </head>
 <body data-tema="azul">
 <div id="loginPage" class="login-box">
@@ -23,19 +39,20 @@
 <p id="comoInstalar" style="font-size:12px;color:#666"></p>
 </div>
 <div id="app" class="hidden">
+<button id="btnMenu" onclick="toggleMenu()">☰ MENU - Carrega aqui para ver as outras partes</button>
 <div class="app-layout">
 <aside class="sidebar">
 <h2 class="logo">Mercearia</h2>
-<button class="side-btn active" id="m-dash" onclick="mostrar('dash')">Visao geral</button>
-<button class="side-btn" id="m-caixa" onclick="mostrar('caixa')">Ponto de venda</button>
-<button class="side-btn" id="m-prod" onclick="mostrar('prod')">Inventario</button>
-<button class="side-btn" id="m-stock" onclick="mostrar('stock')">Stock</button>
-<button class="side-btn" id="m-lotes" onclick="mostrar('lotes')">Lotes</button>
-<button class="side-btn" id="m-scanner" onclick="mostrar('scanner')">Scanner</button>
-<button class="side-btn" id="m-func" onclick="mostrar('func')">Clientes</button>
-<button class="side-btn" id="m-rel" onclick="mostrar('rel')">Relatorios</button>
-<button class="side-btn" id="m-fecho" onclick="mostrar('fecho')">Fecho do Dia</button>
-<button class="side-btn" id="m-hist" onclick="mostrar('hist')">Historico do Sistema</button>
+<button class="side-btn active" id="m-dash" onclick="irPara('dash')">Visao geral</button>
+<button class="side-btn" id="m-caixa" onclick="irPara('caixa')">Ponto de venda</button>
+<button class="side-btn" id="m-prod" onclick="irPara('prod')">Inventario</button>
+<button class="side-btn" id="m-stock" onclick="irPara('stock')">Stock</button>
+<button class="side-btn" id="m-lotes" onclick="irPara('lotes')">Lotes</button>
+<button class="side-btn" id="m-scanner" onclick="irPara('scanner')">Scanner</button>
+<button class="side-btn" id="m-func" onclick="irPara('func')">Clientes</button>
+<button class="side-btn" id="m-rel" onclick="irPara('rel')">Relatorios</button>
+<button class="side-btn" id="m-fecho" onclick="irPara('fecho')">Fecho do Dia</button>
+<button class="side-btn" id="m-hist" onclick="irPara('hist')">Historico do Sistema</button>
 <div style="margin-top:20px;padding:0 14px">
 <label style="color:#fff;font-size:13px">Cor do Tema</label>
 <select id="seletorTema" onchange="mudarTema(this.value)" style="width:100%;padding:8px;border-radius:8px;margin-top:6px">
@@ -141,6 +158,17 @@
 <div class="modal" id="modalEditFunc"><div class="box"><h3>Editar Funcionario - So Administrador</h3><input id="eNome" placeholder="Nome"><input id="eEmail" placeholder="Email"><input id="eTel" placeholder="Numero"><input id="eSenha" type="password" placeholder="Senha"><input id="eCargo" placeholder="Cargo"><label style="font-size:13px">Foto - Escolher da galeria</label><input id="eFotoFile" type="file" accept="image/*" onchange="lerFotoEditFunc(event)"><input id="eFoto" type="hidden"><button class="btn-verde" style="width:100%" onclick="salvarEditFunc()">Guardar</button><button class="btn-cinza" style="width:100%;margin-top:6px" onclick="fechar('modalEditFunc')">Cancelar</button></div></div>
 <script src="app.js"></script>
 <script>
+function toggleMenu(){
+  let s=document.querySelector('.sidebar');
+  if(s) s.classList.toggle('mostrar');
+  window.scrollTo(0,0);
+}
+function irPara(sec){
+  mostrar(sec);
+  let s=document.querySelector('.sidebar');
+  if(window.innerWidth<=900 && s) s.classList.remove('mostrar');
+  window.scrollTo(0,0);
+}
 let promptInstalar = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
