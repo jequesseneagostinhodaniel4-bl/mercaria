@@ -22,6 +22,40 @@ let user = null;
 let editFuncIndex = -1;
 let streamScanner = null;
 
+// NOVO - Categoria ativa no Ponto de Venda
+let categoriaAtual = "";
+function filtrarCategoria(cat) {
+  categoriaAtual = cat;
+  // Pinta o botão ativo de azul
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("cat-ativo"));
+  let btns = document.querySelectorAll(".cat-btn");
+  btns.forEach(b => {
+    if (b.getAttribute("onclick")?.includes(`'${cat}'`)) b.classList.add("cat-ativo");
+  });
+  renderProdutos();
+  renderTabelaProd();
+}
+
+// NOVO - Corrige nomes escritos errados
+function corrigirNome(nome) {
+  let n = (nome || "").trim();
+  let mapa = {
+    "porno": "Porco",
+    "porco": "Porco",
+    "pedra": "Peixe Pedra",
+    "vorce": "Chouriço",
+    "vource": "Chouriço",
+    "vorse": "Chouriço",
+    "camarao": "Camarão",
+    "dourada": "Dourada",
+  };
+  let chave = n.toLowerCase();
+  if (mapa[chave]) return mapa[chave];
+  return n.charAt(0).toUpperCase() + n.slice(1);
+}
+// Corrige os que já existem
+produtos = produtos.map(p => ({ ...p, nome: corrigirNome(p.nome), cat: p.cat || "Mercearia" }));
+
 function save() {
   localStorage.setItem("produtos", JSON.stringify(produtos));
   localStorage.setItem("funcs", JSON.stringify(funcs));
@@ -31,7 +65,6 @@ function save() {
   localStorage.setItem("lotes", JSON.stringify(lotes));
   localStorage.setItem("saidas", JSON.stringify(saidas));
   localStorage.setItem("contasReceber", JSON.stringify(contasReceber));
-  // CORRIGIDO: save() já não envia para o Supabase, senão duplicava vendas a cada save()
 }
 
 function limparTel(t) {
@@ -106,7 +139,6 @@ function login() {
     return;
   }
   user = f;
-  // NOVO - Guarda quem está logado para mostrar quem vendeu
   localStorage.setItem("usuarioNome", f.nome);
   localStorage.setItem("usuarioTel", f.tel);
   document.getElementById("loginPage").classList.add("hidden");
@@ -156,6 +188,17 @@ function renderTudo() {
   renderFinanceiro();
 }
 
+function emojiCategoria(cat) {
+  let c = (cat || "").toLowerCase();
+  if (c.includes("carne")) return "🥩";
+  if (c.includes("marisco")) return "🦐";
+  if (c.includes("bebida")) return "🥤";
+  if (c.includes("fruta")) return "🍌";
+  if (c.includes("limpeza")) return "🧹";
+  if (c.includes("latic")) return "🥛";
+  return "🛒";
+}
+
 function renderDashboardFoto() {
   let total = vendas.reduce((s, v) => s + v.total, 0);
   let qtd = vendas.length;
@@ -184,12 +227,23 @@ function renderDashboardFoto() {
   }
 }
 
+// CORRIGIDO - Agora filtra por categoria e cartão bonito
 function renderProdutos() {
   let q = ((document.getElementById("pesq")?.value || "") + (document.getElementById("pesqDash")?.value || "")).toLowerCase();
-  let list = produtos.filter((p) => p.nome.toLowerCase().includes(q));
+  let list = produtos.filter((p) => {
+    let nomeOk = (p.nome || "").toLowerCase().includes(q);
+    let catOk = !categoriaAtual || (p.cat || "").toLowerCase() === categoriaAtual.toLowerCase();
+    return nomeOk && catOk;
+  });
   let el = document.getElementById("listaProd");
   if (!el) return;
-  el.innerHTML = list.map((p) => `<div class="card prod" onclick="addCarrinho(${p.id})"><img src="${p.img}" onerror="this.src=''"><h4>${p.nome}</h4><p>${p.stock} un - ${p.cat}</p><div style="color:#16a34a;font-weight:bold">${p.preco} MT</div></div>`).join("") || "<p>Sem produtos. Adiciona o teu primeiro produto.</p>";
+  el.innerHTML = list.map((p) => {
+    let esgotado = p.stock <= 0;
+    let baixo = p.stock > 0 && p.stock < 10;
+    return `<div class="card prod ${esgotado ? "esgotado" : ""}" onclick="addCarrinho(${p.id})">
+      <div style="position:relative"><img src="${p.img}" onerror="this.src='https://via.placeholder.com/300x200?text=${encodeURIComponent(p.nome)}'"><span style="position:absolute;top:6px;left:6px;background:#fff;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold">${emojiCategoria(p.cat)} ${p.cat}</span>${esgotado ? '<span style="position:absolute;top:6px;right:6px;background:#dc2626;color:#fff;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold">ESGOTADO</span>' : baixo ? '<span style="position:absolute;top:6px;right:6px;background:#f59e0b;color:#fff;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold">POUCO STOCK</span>' : ''}</div>
+      <h4>${p.nome}</h4><p>${p.stock} em stock</p><div style="color:#16a34a;font-weight:bold;font-size:18px">${p.preco} MT</div><button style="width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:bold">+ Adicionar</button></div>`;
+  }).join("") || "<p>Sem produtos nesta categoria. Adiciona um produto novo.</p>";
 }
 
 function addCarrinho(id) {
@@ -233,7 +287,6 @@ function calcTroco() {
   document.getElementById("vTroco").innerText = Math.max(0, r - t) + " MT";
 }
 
-// CORRIGIDO - Agora guarda quem vendeu
 function confirmarVenda() {
   let t = carrinho.reduce((s, c) => s + c.preco * c.qtd, 0);
   let metodo = document.getElementById("metodo").value;
@@ -242,12 +295,10 @@ function confirmarVenda() {
   let troco = Math.max(0, recebido - t);
   let nomeVendedor = user ? user.nome : (localStorage.getItem("usuarioNome") || "Administrador");
   let telVendedor = user ? user.tel : (localStorage.getItem("usuarioTel") || "");
-
   carrinho.forEach((c) => {
     let p = produtos.find((x) => x.id == c.id);
     if (p) p.stock -= c.qtd;
   });
-
   let novaVenda = {
     id: Date.now(),
     data: new Date().toLocaleString("pt-MZ"),
@@ -259,11 +310,8 @@ function confirmarVenda() {
     quem: nomeVendedor,
     vendedor_tel: telVendedor,
   };
-
   vendas.push(novaVenda);
-  // Envia só 1 vez para a nuvem
   if (typeof supabaseInsert !== "undefined") supabaseInsert("vendas", novaVenda);
-
   addHistorico("Venda", "Venda de " + t + " MT via " + metodo + " - Vendedor: " + nomeVendedor + " - " + carrinho.length + " itens", t);
   save();
   carrinho = [];
@@ -304,7 +352,7 @@ function apagarPedido(i) { pedidos.splice(i, 1); save(); abrirPedidos(); }
 function abrirAddProd() { document.getElementById("modalProd").style.display = "flex"; }
 
 function salvarProd() {
-  let nome = document.getElementById("nNome").value;
+  let nome = corrigirNome(document.getElementById("nNome").value);
   let preco = +document.getElementById("nPreco").value;
   if (!nome || !preco) { alert("Preenche Nome e Preco"); return; }
   const novoProduto = {
@@ -330,14 +378,17 @@ function renderTabelaProd() {
   let q = (document.getElementById("pesqProd")?.value || "").toLowerCase();
   let el = document.getElementById("tabelaProd");
   if (!el) return;
-  el.innerHTML = produtos.filter((p) => p.nome.toLowerCase().includes(q)).map((p) => `<tr><td><img src="${p.img}" style="width:50px;height:50px;object-fit:cover;border-radius:8px"></td><td>${p.nome}</td><td>${p.cat}</td><td>${p.stock} un</td><td>${p.preco} MT</td><td><button onclick="apagarProd(${p.id})">Apagar</button></td></tr>`).join("") || "<tr><td colspan=6>Sem produtos</td></tr>";
+  let lista = produtos.filter((p) => {
+    let nomeOk = (p.nome || "").toLowerCase().includes(q);
+    let catOk = !categoriaAtual || (p.cat || "").toLowerCase() === categoriaAtual.toLowerCase();
+    return nomeOk && catOk;
+  });
+  el.innerHTML = lista.map((p) => `<tr><td><img src="${p.img}" onerror="this.src='https://via.placeholder.com/50'" style="width:50px;height:50px;object-fit:cover;border-radius:8px"></td><td><b>${p.nome}</b></td><td><span style="background:#eef2ff;padding:4px 8px;border-radius:20px;font-size:12px">${emojiCategoria(p.cat)} ${p.cat}</span></td><td>${p.stock} un</td><td>${p.preco} MT</td><td><button onclick="apagarProd(${p.id})">Apagar</button></td></tr>`).join("") || "<tr><td colspan=6>Sem produtos</td></tr>";
 }
 
-// CORRIGIDO - Agora apaga mesmo na nuvem e não volta
 async function apagarProd(id) {
   if (!confirm("Apagar produto?")) return;
   let prod = produtos.find((p) => p.id == id);
-  // Marca como apagado para o supabaseSync não trazer de volta
   if (typeof marcarComoApagado === "function") {
     marcarComoApagado(id);
     if (prod) marcarComoApagado(prod.nome);
@@ -345,7 +396,6 @@ async function apagarProd(id) {
   produtos = produtos.filter((p) => p.id != id);
   save();
   renderTudo();
-  // Apaga na nuvem
   if (typeof supabaseDelete === "function") {
     await supabaseDelete("produtos", "id", id);
     if (prod) await supabaseDelete("produtos", "nome", prod.nome);
@@ -442,7 +492,6 @@ function renderFunc() {
   }).join("");
 }
 
-// CORRIGIDO - Agora mostra quem vendeu
 function renderRel() {
   let hoje = vendas.reduce((s, v) => s + v.total, 0);
   let lucro = vendas.reduce((s, v) => s + v.total * 0.24, 0);
@@ -458,6 +507,11 @@ function renderRel() {
   el("dre-iva", Math.round(iva).toLocaleString() + " MT");
   el("dre-lucro", Math.round(lucro).toLocaleString() + " MT");
   el("dre-anterior", Math.round(hoje * 0.85).toLocaleString() + " MT");
+  // Vendas por vendedor
+  let porVendedor = {};
+  vendas.forEach(v => { let n = v.vendedor || v.quem || "Administrador"; if (!porVendedor[n]) porVendedor[n] = { qtd: 0, total: 0 }; porVendedor[n].qtd++; porVendedor[n].total += v.total; });
+  let pv = document.getElementById("vendasPorVendedor");
+  if (pv) pv.innerHTML = Object.keys(porVendedor).length ? Object.keys(porVendedor).map(n => `<div class="flex-between" style="padding:8px 0;border-bottom:1px solid #eee"><span><b>${n}</b> - ${porVendedor[n].qtd} vendas</span><b>${porVendedor[n].total.toLocaleString()} MT</b></div>`).join("") : "<p>Sem vendas ainda</p>";
   let tv = document.getElementById("tabelaVendas");
   if (tv) {
     tv.innerHTML = vendas.map((v) => `<tr><td>${v.data}</td><td><b>${v.vendedor || v.quem || "Administrador"}</b></td><td>${v.itens} - ${v.detalhe_itens || ""}</td><td>${v.metodo}</td><td>${v.total} MT</td></tr>`).join("") || "<tr><td colspan=5>Sem vendas ainda</td></tr>";
@@ -594,6 +648,12 @@ function renderFecho() {
   el("fecho-por", user ? user.nome : "-");
   el("fecho-iva", iva.toLocaleString() + " MT");
   el("fecho-entregar", dinheiro.toLocaleString() + " MT");
+  let pv = document.getElementById("fechoPorVendedor");
+  if (pv) {
+    let porV = {};
+    vendas.forEach(v => { let n = v.vendedor || v.quem || "Administrador"; porV[n] = (porV[n] || 0) + v.total; });
+    pv.innerHTML = Object.keys(porV).map(n => `<div class="flex-between"><span>${n}</span><b>${porV[n].toLocaleString()} MT</b></div>`).join("");
+  }
 }
 
 function confirmarFechoDia() {
