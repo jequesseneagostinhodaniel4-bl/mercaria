@@ -112,7 +112,6 @@ function lerFotoProduto(event) {
   });
 }
 
-// CORRIGIDO 1 - Login já guarda sessão
 function login() {
   let numero = limparTel(document.getElementById("u").value);
   let senha = document.getElementById("p").value;
@@ -144,7 +143,6 @@ function login() {
   if (typeof supabaseSync !== "undefined") supabaseSync();
 }
 
-// CORRIGIDO 1 - Sair já não faz reload, volta para login sem perder nada
 function sair() {
   user = null;
   localStorage.removeItem("sessaoMercearia");
@@ -162,7 +160,6 @@ function sair() {
 function voltarLogin() { sair(); }
 function atualizarPagina() { location.reload(); }
 
-// CORRIGIDO 1 - Ao atualizar, continua logado
 function restaurarSessao() {
   try {
     let sessao = JSON.parse(localStorage.getItem("sessaoMercearia") || "null");
@@ -398,7 +395,6 @@ function salvarProd() {
   alert("Produto adicionado!");
 }
 
-// CORRIGIDO 3 - Inventario já não usa categoria do Caixa, por isso PEIXE aparece
 function renderTabelaProd() {
   let q = (document.getElementById("pesqProd")?.value || "").toLowerCase();
   let el = document.getElementById("tabelaProd");
@@ -407,7 +403,6 @@ function renderTabelaProd() {
   el.innerHTML = lista.map((p) => `<tr><td><img src="${p.img}" onerror="this.src='https://via.placeholder.com/50'" style="width:50px;height:50px;object-fit:cover;border-radius:8px"></td><td><b>${p.nome}</b></td><td><span style="background:#eef2ff;padding:4px 8px;border-radius:20px;font-size:12px">${emojiCategoria(p.cat)} ${p.cat}</span></td><td>${p.stock} un</td><td>${p.preco} MT</td><td><button onclick="apagarProd(${p.id})">Apagar</button></td></tr>`).join("") || "<tr><td colspan=6>Sem produtos</td></tr>";
 }
 
-// CORRIGIDO 2 - Apagar já some na hora, sem precisar atualizar
 async function apagarProd(id) {
   if (!confirm("Apagar produto?")) return;
   let prod = produtos.find((p) => p.id == id);
@@ -415,13 +410,11 @@ async function apagarProd(id) {
     marcarComoApagado(id);
     if (prod) marcarComoApagado(prod.nome);
   }
-  // Apaga LOGO na tela
   produtos = produtos.filter((p) => p.id != id);
   localStorage.setItem("produtos", JSON.stringify(produtos));
   renderTabelaProd();
   renderProdutos();
   renderStock();
-  // Apaga na nuvem em fundo, sem travar a tela
   try {
     if (typeof supabaseDelete === "function") {
       supabaseDelete("produtos", "id", id).then(() => {
@@ -493,6 +486,7 @@ function abrirAddFunc() {
   document.getElementById("modalFunc").style.display = "flex";
 }
 
+// CORRIGIDO - Agora o funcionario vai para o Supabase e o celular dele consegue entrar
 function salvarFunc() {
   if (!user || !user.cargo.toLowerCase().includes("administrador")) { alert("So o Administrador pode criar contas!"); return; }
   let nome = document.getElementById("fNome").value.trim();
@@ -503,7 +497,11 @@ function salvarFunc() {
   let senhaNova = document.getElementById("fSenha").value;
   if (!nome || !email || !tel) { alert("Preenche Nome, Email e Numero!"); return; }
   if (!senhaNova) { alert("Preenche a Senha!"); return; }
-  funcs.push({ nome: nome, email: email, cargo: cargo, tel: tel, senha: senhaNova, foto: foto, status: "Ativo" });
+  // Evita duplicar se já existe este numero
+  if (funcs.find(x => limparTel(x.tel) == tel)) { alert("Ja existe uma conta com este numero!"); return; }
+  let novoFunc = { nome: nome, email: email, cargo: cargo, tel: tel, senha: senhaNova, foto: foto, status: "Ativo" };
+  funcs.push(novoFunc);
+  if (typeof supabaseInsert !== "undefined") supabaseInsert("funcs", novoFunc);
   addHistorico("Conta", "Criou conta para " + nome);
   save();
   fechar("modalFunc");
@@ -516,8 +514,22 @@ function renderFunc() {
   if (!el) return;
   el.innerHTML = funcs.map((f, i) => {
     let demitido = f.status == "Demitido";
-    return `<div class="card" style="text-align:center;${demitido ? "opacity:0.6;border:2px solid red" : ""}"><img src="${f.foto || ""}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;background:#eee"><h4>${f.nome} ${demitido ? '<span style="color:red">(DEMITIDO)</span>' : ""}</h4><p>${f.cargo}</p><p>${f.email || ""}</p>${demitido ? `<p style="color:red">Motivo: ${f.motivoDemissao || ""}<br>Data: ${f.dataDemissao || ""}</p>` : ""}<button class="btn-azul" onclick="abrirEditFunc(${i})">Editar</button> ${demitido ? `<button onclick="reativarFuncionario(${i})" style="background:green;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:bold">Reativar</button>` : `<button onclick="demitirFuncionario(${i})" style="background:#dc2626;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:bold">Demitir</button>`} <button onclick="funcs.splice(${i},1);save();renderFunc()">Apagar</button></div>`;
+    return `<div class="card" style="text-align:center;${demitido ? "opacity:0.6;border:2px solid red" : ""}"><img src="${f.foto || ""}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;background:#eee"><h4>${f.nome} ${demitido ? '<span style="color:red">(DEMITIDO)</span>' : ""}</h4><p>${f.cargo}</p><p>${f.email || ""}</p>${demitido ? `<p style="color:red">Motivo: ${f.motivoDemissao || ""}<br>Data: ${f.dataDemissao || ""}</p>` : ""}<button class="btn-azul" onclick="abrirEditFunc(${i})">Editar</button> ${demitido ? `<button onclick="reativarFuncionario(${i})" style="background:green;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:bold">Reativar</button>` : `<button onclick="demitirFuncionario(${i})" style="background:#dc2626;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:bold">Demitir</button>`} <button onclick="apagarFunc(${i})">Apagar</button></div>`;
   }).join("");
+}
+
+// NOVO - Apagar funcionario também apaga na nuvem
+async function apagarFunc(i) {
+  if (!confirm("Apagar este funcionario?")) return;
+  let f = funcs[i];
+  funcs.splice(i, 1);
+  save();
+  renderFunc();
+  try {
+    if (typeof supabaseDelete === "function" && f) {
+      await supabaseDelete("funcs", "tel", f.tel);
+    }
+  } catch(e) {}
 }
 
 function renderRel() {
@@ -787,7 +799,6 @@ function importarBackup(event) {
   event.target.value = "";
 }
 
-// Inicio - tenta restaurar sessão, senão mostra login
 let temSessao = restaurarSessao();
 if (temSessao) {
   renderTudo();
