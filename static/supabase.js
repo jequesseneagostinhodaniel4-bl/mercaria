@@ -1,5 +1,5 @@
-const SUPABASE_URL = "COLA_AQUI_O_TEU_SUPABASE_URL";
-const SUPABASE_KEY = "COLA_AQUI_A_TUA_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://jelrdyqkxxnzkpmfkovk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3xJwEgbXI_ImI_VMvDnesw_KPMLdXRc";
 
 const supabaseHeaders = {
   apikey: SUPABASE_KEY,
@@ -29,17 +29,20 @@ async function supabaseSync() {
     const vendasNuvem = await supabaseGet("vendas");
     const saidasNuvem = await supabaseGet("saidas");
 
-    if (produtosNuvem.length > 0) {
+    if (Array.isArray(produtosNuvem) && produtosNuvem.length > 0) {
       produtos = produtosNuvem;
     }
-    if (vendasNuvem.length > 0) {
+    if (Array.isArray(vendasNuvem) && vendasNuvem.length > 0) {
       vendas = vendasNuvem;
     }
-    if (saidasNuvem.length > 0) {
+    if (Array.isArray(saidasNuvem) && saidasNuvem.length > 0) {
       saidas = saidasNuvem;
     }
 
-    save();
+    localStorage.setItem("produtos", JSON.stringify(produtos));
+    localStorage.setItem("vendas", JSON.stringify(vendas));
+    localStorage.setItem("saidas", JSON.stringify(saidas));
+
     renderTudo();
   } catch (e) {
     console.log("Sem internet, a usar dados locais");
