@@ -22,38 +22,24 @@ let user = null;
 let editFuncIndex = -1;
 let streamScanner = null;
 
-// NOVO - Categoria ativa no Ponto de Venda
 let categoriaAtual = "";
 function filtrarCategoria(cat) {
   categoriaAtual = cat;
-  // Pinta o botão ativo de azul
   document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("cat-ativo"));
-  let btns = document.querySelectorAll(".cat-btn");
-  btns.forEach(b => {
+  document.querySelectorAll(".cat-btn").forEach(b => {
     if (b.getAttribute("onclick")?.includes(`'${cat}'`)) b.classList.add("cat-ativo");
   });
   renderProdutos();
   renderTabelaProd();
 }
 
-// NOVO - Corrige nomes escritos errados
 function corrigirNome(nome) {
   let n = (nome || "").trim();
-  let mapa = {
-    "porno": "Porco",
-    "porco": "Porco",
-    "pedra": "Peixe Pedra",
-    "vorce": "Chouriço",
-    "vource": "Chouriço",
-    "vorse": "Chouriço",
-    "camarao": "Camarão",
-    "dourada": "Dourada",
-  };
+  let mapa = { "porno": "Porco", "porco": "Porco", "pedra": "Peixe Pedra", "vorce": "Chouriço", "vource": "Chouriço", "vorse": "Chouriço", "camarao": "Camarão", "dourada": "Dourada" };
   let chave = n.toLowerCase();
   if (mapa[chave]) return mapa[chave];
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
-// Corrige os que já existem
 produtos = produtos.map(p => ({ ...p, nome: corrigirNome(p.nome), cat: p.cat || "Mercearia" }));
 
 function save() {
@@ -126,6 +112,7 @@ function lerFotoProduto(event) {
   });
 }
 
+// CORRIGIDO 1 - Login já guarda sessão
 function login() {
   let numero = limparTel(document.getElementById("u").value);
   let senha = document.getElementById("p").value;
@@ -141,6 +128,7 @@ function login() {
   user = f;
   localStorage.setItem("usuarioNome", f.nome);
   localStorage.setItem("usuarioTel", f.tel);
+  localStorage.setItem("sessaoMercearia", JSON.stringify({ nome: f.nome, tel: f.tel, senha: f.senha, cargo: f.cargo }));
   document.getElementById("loginPage").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
   document.getElementById("nomeSidebar").innerText = f.nome;
@@ -156,7 +144,44 @@ function login() {
   if (typeof supabaseSync !== "undefined") supabaseSync();
 }
 
-function sair() { location.reload(); }
+// CORRIGIDO 1 - Sair já não faz reload, volta para login sem perder nada
+function sair() {
+  user = null;
+  localStorage.removeItem("sessaoMercearia");
+  localStorage.removeItem("usuarioNome");
+  localStorage.removeItem("usuarioTel");
+  carrinho = [];
+  renderCarrinho();
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("loginPage").classList.remove("hidden");
+  document.getElementById("u").value = "";
+  document.getElementById("p").value = "";
+  document.getElementById("loginErro").innerText = "";
+  window.scrollTo(0, 0);
+}
+function voltarLogin() { sair(); }
+function atualizarPagina() { location.reload(); }
+
+// CORRIGIDO 1 - Ao atualizar, continua logado
+function restaurarSessao() {
+  try {
+    let sessao = JSON.parse(localStorage.getItem("sessaoMercearia") || "null");
+    if (!sessao) return false;
+    let f = funcs.find(x => limparTel(x.tel) == limparTel(sessao.tel) && x.senha == sessao.senha);
+    if (!f || f.status == "Demitido") return false;
+    user = f;
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    document.getElementById("nomeSidebar").innerText = f.nome;
+    document.getElementById("cargoSidebar").innerText = f.cargo;
+    document.getElementById("fotoSidebar").src = f.foto || "";
+    if (f.cargo.toLowerCase().includes("caixa")) {
+      document.getElementById("m-func").style.display = "none";
+      document.getElementById("m-rel").style.display = "none";
+    }
+    return true;
+  } catch(e) { return false; }
+}
 
 function mostrar(sec) {
   ["dash", "caixa", "prod", "stock", "lotes", "scanner", "func", "rel", "fin", "fecho", "hist"].forEach((s) => {
@@ -227,7 +252,6 @@ function renderDashboardFoto() {
   }
 }
 
-// CORRIGIDO - Agora filtra por categoria e cartão bonito
 function renderProdutos() {
   let q = ((document.getElementById("pesq")?.value || "") + (document.getElementById("pesqDash")?.value || "")).toLowerCase();
   let list = produtos.filter((p) => {
@@ -374,18 +398,16 @@ function salvarProd() {
   alert("Produto adicionado!");
 }
 
+// CORRIGIDO 3 - Inventario já não usa categoria do Caixa, por isso PEIXE aparece
 function renderTabelaProd() {
   let q = (document.getElementById("pesqProd")?.value || "").toLowerCase();
   let el = document.getElementById("tabelaProd");
   if (!el) return;
-  let lista = produtos.filter((p) => {
-    let nomeOk = (p.nome || "").toLowerCase().includes(q);
-    let catOk = !categoriaAtual || (p.cat || "").toLowerCase() === categoriaAtual.toLowerCase();
-    return nomeOk && catOk;
-  });
+  let lista = produtos.filter((p) => (p.nome || "").toLowerCase().includes(q));
   el.innerHTML = lista.map((p) => `<tr><td><img src="${p.img}" onerror="this.src='https://via.placeholder.com/50'" style="width:50px;height:50px;object-fit:cover;border-radius:8px"></td><td><b>${p.nome}</b></td><td><span style="background:#eef2ff;padding:4px 8px;border-radius:20px;font-size:12px">${emojiCategoria(p.cat)} ${p.cat}</span></td><td>${p.stock} un</td><td>${p.preco} MT</td><td><button onclick="apagarProd(${p.id})">Apagar</button></td></tr>`).join("") || "<tr><td colspan=6>Sem produtos</td></tr>";
 }
 
+// CORRIGIDO 2 - Apagar já some na hora, sem precisar atualizar
 async function apagarProd(id) {
   if (!confirm("Apagar produto?")) return;
   let prod = produtos.find((p) => p.id == id);
@@ -393,14 +415,20 @@ async function apagarProd(id) {
     marcarComoApagado(id);
     if (prod) marcarComoApagado(prod.nome);
   }
+  // Apaga LOGO na tela
   produtos = produtos.filter((p) => p.id != id);
-  save();
-  renderTudo();
-  if (typeof supabaseDelete === "function") {
-    await supabaseDelete("produtos", "id", id);
-    if (prod) await supabaseDelete("produtos", "nome", prod.nome);
-  }
-  alert("Produto apagado!");
+  localStorage.setItem("produtos", JSON.stringify(produtos));
+  renderTabelaProd();
+  renderProdutos();
+  renderStock();
+  // Apaga na nuvem em fundo, sem travar a tela
+  try {
+    if (typeof supabaseDelete === "function") {
+      supabaseDelete("produtos", "id", id).then(() => {
+        if (prod) supabaseDelete("produtos", "nome", prod.nome);
+      });
+    }
+  } catch(e) {}
 }
 
 function renderStock() {
@@ -507,7 +535,6 @@ function renderRel() {
   el("dre-iva", Math.round(iva).toLocaleString() + " MT");
   el("dre-lucro", Math.round(lucro).toLocaleString() + " MT");
   el("dre-anterior", Math.round(hoje * 0.85).toLocaleString() + " MT");
-  // Vendas por vendedor
   let porVendedor = {};
   vendas.forEach(v => { let n = v.vendedor || v.quem || "Administrador"; if (!porVendedor[n]) porVendedor[n] = { qtd: 0, total: 0 }; porVendedor[n].qtd++; porVendedor[n].total += v.total; });
   let pv = document.getElementById("vendasPorVendedor");
@@ -554,6 +581,7 @@ function salvarPerfil() {
   if (senhaNova) user.senha = senhaNova;
   localStorage.setItem("usuarioNome", user.nome);
   localStorage.setItem("usuarioTel", user.tel);
+  localStorage.setItem("sessaoMercearia", JSON.stringify({ nome: user.nome, tel: user.tel, senha: user.senha, cargo: user.cargo }));
   save();
   document.getElementById("nomeSidebar").innerText = user.nome;
   document.getElementById("cargoSidebar").innerText = user.cargo;
@@ -759,8 +787,18 @@ function importarBackup(event) {
   event.target.value = "";
 }
 
-renderDashboardFoto();
-renderProdutos();
+// Inicio - tenta restaurar sessão, senão mostra login
+let temSessao = restaurarSessao();
+if (temSessao) {
+  renderTudo();
+  renderDashboardFoto();
+  renderFecho();
+  renderHistorico();
+  renderLotes();
+} else {
+  renderDashboardFoto();
+  renderProdutos();
+}
 
 function addSaida() {
   let desc = prompt("O que gastaste? Ex: Carne, Carvao, Transporte");
