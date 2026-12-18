@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mercearia - Visao Geral</title>
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=8" />
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#1d4ed8" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -99,7 +99,6 @@
         </aside>
 
         <main class="main">
-          <!-- DASHBOARD -->
           <div id="sec-dash">
             <div class="topo">
               <div>
@@ -156,7 +155,6 @@
             </div>
           </div>
 
-          <!-- CAIXA -->
           <div id="sec-caixa" class="hidden">
             <div class="topo">
               <div>
@@ -192,7 +190,6 @@
             </div>
           </div>
 
-          <!-- INVENTARIO -->
           <div id="sec-prod" class="hidden">
             <div class="topo">
               <div>
@@ -235,7 +232,6 @@
             </div>
           </div>
 
-          <!-- STOCK -->
           <div id="sec-stock" class="hidden">
             <div class="topo">
               <div>
@@ -267,7 +263,6 @@
             </div>
           </div>
 
-          <!-- LOTES -->
           <div id="sec-lotes" class="hidden">
             <div class="topo">
               <div>
@@ -294,7 +289,6 @@
             </div>
           </div>
 
-          <!-- SCANNER -->
           <div id="sec-scanner" class="hidden">
             <div class="topo">
               <div>
@@ -324,7 +318,6 @@
             </div>
           </div>
 
-          <!-- FUNCIONARIOS -->
           <div id="sec-func" class="hidden">
             <div class="topo">
               <div>
@@ -336,7 +329,6 @@
             <div class="grid" id="listaFunc"></div>
           </div>
 
-          <!-- RELATORIOS -->
           <div id="sec-rel" class="hidden">
             <div class="topo">
               <div>
@@ -380,7 +372,6 @@
             </div>
           </div>
 
-          <!-- FINANCAS -->
           <div id="sec-fin" class="hidden">
             <div class="topo">
               <div>
@@ -430,6 +421,9 @@
                   Todas as entradas e saidas num so lugar. O lucro ja nao e estimado, e real.
                 </p>
                 <div class="barra"><div style="width: 70%"></div></div>
+                <p style="font-size: 13px; color: #16a34a" id="syncStatus">
+                  Sincronizacao: Ligada
+                </p>
               </div>
             </div>
             <br />
@@ -450,7 +444,6 @@
             </div>
           </div>
 
-          <!-- FECHO -->
           <div id="sec-fecho" class="hidden">
             <div class="topo">
               <div>
@@ -487,7 +480,6 @@
             </div>
           </div>
 
-          <!-- HISTORICO -->
           <div id="sec-hist" class="hidden">
             <div class="topo">
               <div>
@@ -552,7 +544,6 @@
       </div>
     </div>
 
-    <!-- MODAIS -->
     <div class="modal" id="modalFinal">
       <div class="box">
         <h3>Finalizar Venda</h3>
@@ -701,7 +692,8 @@
       </div>
     </div>
 
-    <script src="app.js?v=7"></script>
+    <script src="supabase.js"></script>
+    <script src="app.js?v=8"></script>
     <script>
       let promptInstalar = null;
 
