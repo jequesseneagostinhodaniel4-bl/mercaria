@@ -28,20 +28,21 @@ button {
   cursor: pointer;
 }
 
-/* Login */
+/* Login - CORRIGIDO - agora fica no centro */
 .login-box {
   max-width: 400px;
-  margin: 30px 12px;
+  margin: 40px auto;
   background: #fff;
   padding: 28px;
-  border-radius: 16px;
+  border-radius: 20px;
   text-align: center;
-  box-shadow: 0 10px 30px #0002;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
 }
 
 .login-box h2 {
   color: #1d4ed8;
   font-size: 32px;
+  letter-spacing: 2px;
 }
 
 /* Menu */
@@ -147,14 +148,15 @@ button {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .card {
   background: #fff;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 18px;
-  box-shadow: 0 1px 4px #0001;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid #eef2f7;
 }
 
 .card-top {
@@ -219,7 +221,7 @@ button {
   color: #fff;
   border: 0;
   padding: 14px 18px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-weight: bold;
   font-size: 15px;
 }
@@ -229,7 +231,7 @@ button {
   color: #fff;
   border: 0;
   padding: 14px 18px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-weight: bold;
   font-size: 15px;
 }
@@ -238,9 +240,29 @@ button {
   background: #e5e7eb;
   border: 0;
   padding: 14px 18px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-weight: bold;
   font-size: 15px;
+}
+
+/* NOVO - Botoes de Categoria bonitos */
+.cat-btn {
+  padding: 9px 16px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  color: #334155;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.cat-btn:active { transform: scale(0.96); }
+.cat-ativo {
+  background: #1d4ed8 !important;
+  color: #fff !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 4px 12px rgba(29,78,216,0.3);
 }
 
 /* Caixa */
@@ -248,18 +270,46 @@ button {
   display: grid;
   grid-template-columns: 1fr 340px;
   gap: 16px;
+  align-items: start;
 }
 
-.prod {
+/* NOVO - Cartao de produto bonito - era isto que estava feio */
+.card.prod {
   cursor: pointer;
   text-align: center;
+  padding: 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-
-.prod img {
+.card.prod:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+.card.prod img {
   width: 100%;
-  height: 110px;
+  height: 130px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.card.prod h4 {
+  margin: 10px 0 2px;
+  font-size: 16px;
+  color: #0f172a;
+  line-height: 1.2;
+  min-height: 20px;
+}
+.card.prod p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+.card.prod.esgotado {
+  opacity: 0.6;
 }
 
 /* Tabelas */
@@ -280,7 +330,7 @@ td {
 .modal {
   position: fixed;
   inset: 0;
-  background: #0008;
+  background: rgba(0,0,0,0.55);
   display: none;
   align-items: center;
   justify-content: center;
@@ -291,339 +341,85 @@ td {
   background: #fff;
   width: 95%;
   max-width: 520px;
-  border-radius: 14px;
+  border-radius: 18px;
   padding: 20px;
   max-height: 90vh;
   overflow: auto;
 }
 
 /* Temas */
-body[data-tema="azul"] .sidebar {
-  background: #0f172a;
-}
+body[data-tema="azul"] .sidebar { background: #0f172a; }
+body[data-tema="azul"] .side-btn.active { background: #1d4ed8; color: #fff; }
+body[data-tema="azul"] .btn-azul { background: #1d4ed8; color: #fff; }
+body[data-tema="azul"] .barra div { background: #1d4ed8; }
+body[data-tema="azul"] .icone { background: #eff6ff; color: #1d4ed8; }
 
-body[data-tema="azul"] .side-btn.active {
-  background: #1d4ed8;
-  color: #fff;
-}
+body[data-tema="verde"] .sidebar { background: #0f3d2e; }
+body[data-tema="verde"] .side-btn.active { background: #15803d; color: #fff; }
+body[data-tema="verde"] .btn-azul { background: #15803d; color: #fff; }
+body[data-tema="verde"] .barra div { background: #15803d; }
+body[data-tema="verde"] .icone { background: #dcfce7; color: #15803d; }
 
-body[data-tema="azul"] .btn-azul {
-  background: #1d4ed8;
-  color: #fff;
-}
+body[data-tema="roxo"] .sidebar { background: #3b0764; }
+body[data-tema="roxo"] .side-btn.active { background: #7c3aed; color: #fff; }
+body[data-tema="roxo"] .btn-azul { background: #7c3aed; color: #fff; }
+body[data-tema="roxo"] .barra div { background: #7c3aed; }
+body[data-tema="roxo"] .icone { background: #ede9fe; color: #7c3aed; }
 
-body[data-tema="azul"] .barra div {
-  background: #1d4ed8;
-}
+body[data-tema="laranja"] .sidebar { background: #431407; }
+body[data-tema="laranja"] .side-btn.active { background: #ea580c; color: #fff; }
+body[data-tema="laranja"] .btn-azul { background: #ea580c; color: #fff; }
+body[data-tema="laranja"] .barra div { background: #ea580c; }
+body[data-tema="laranja"] .icone { background: #ffedd5; color: #ea580c; }
 
-body[data-tema="azul"] .icone {
-  background: #eff6ff;
-  color: #1d4ed8;
-}
-
-body[data-tema="verde"] .sidebar {
-  background: #0f3d2e;
-}
-
-body[data-tema="verde"] .side-btn.active {
-  background: #15803d;
-  color: #fff;
-}
-
-body[data-tema="verde"] .btn-azul {
-  background: #15803d;
-  color: #fff;
-}
-
-body[data-tema="verde"] .barra div {
-  background: #15803d;
-}
-
-body[data-tema="verde"] .icone {
-  background: #dcfce7;
-  color: #15803d;
-}
-
-body[data-tema="roxo"] .sidebar {
-  background: #3b0764;
-}
-
-body[data-tema="roxo"] .side-btn.active {
-  background: #7c3aed;
-  color: #fff;
-}
-
-body[data-tema="roxo"] .btn-azul {
-  background: #7c3aed;
-  color: #fff;
-}
-
-body[data-tema="roxo"] .barra div {
-  background: #7c3aed;
-}
-
-body[data-tema="roxo"] .icone {
-  background: #ede9fe;
-  color: #7c3aed;
-}
-
-body[data-tema="laranja"] .sidebar {
-  background: #431407;
-}
-
-body[data-tema="laranja"] .side-btn.active {
-  background: #ea580c;
-  color: #fff;
-}
-
-body[data-tema="laranja"] .btn-azul {
-  background: #ea580c;
-  color: #fff;
-}
-
-body[data-tema="laranja"] .barra div {
-  background: #ea580c;
-}
-
-body[data-tema="laranja"] .icone {
-  background: #ffedd5;
-  color: #ea580c;
-}
-
-body[data-tema="preto"] {
-  background: #111;
-  color: #fff;
-}
-
-body[data-tema="preto"] .sidebar {
-  background: #000;
-}
-
-body[data-tema="preto"] .main {
-  background: #111;
-}
-
-body[data-tema="preto"] .card {
-  background: #1f2937;
-  color: #fff;
-}
-
+body[data-tema="preto"] { background: #111; color: #fff; }
+body[data-tema="preto"] .sidebar { background: #000; }
+body[data-tema="preto"] .main { background: #111; }
+body[data-tema="preto"] .card { background: #1f2937; color: #fff; }
 body[data-tema="preto"] .card h3,
-body[data-tema="preto"] .topo h1 {
-  color: #fff;
-}
+body[data-tema="preto"] .topo h1 { color: #fff; }
+body[data-tema="preto"] .topo p { color: #aaa; }
+body[data-tema="preto"] .side-btn.active { background: #fff; color: #000; }
+body[data-tema="preto"] .btn-azul { background: #fff; color: #000; }
+body[data-tema="preto"] .barra div { background: #fff; }
+body[data-tema="preto"] .icone { background: #333; color: #fff; }
 
-body[data-tema="preto"] .topo p {
-  color: #aaa;
-}
-
-body[data-tema="preto"] .side-btn.active {
-  background: #fff;
-  color: #000;
-}
-
-body[data-tema="preto"] .btn-azul {
-  background: #fff;
-  color: #000;
-}
-
-body[data-tema="preto"] .barra div {
-  background: #fff;
-}
-
-body[data-tema="preto"] .icone {
-  background: #333;
-  color: #fff;
-}
-
-body[data-tema="branco"] {
-  background: #fff;
-  color: #000;
-}
-
-body[data-tema="branco"] .sidebar {
-  background: #fff;
-  border-right: 2px solid #000;
-}
-
-body[data-tema="branco"] .logo {
-  color: #000;
-}
-
-body[data-tema="branco"] .side-btn {
-  color: #000;
-}
-
-body[data-tema="branco"] .side-btn.active {
-  background: #000;
-  color: #fff;
-}
-
-body[data-tema="branco"] .btn-azul {
-  background: #000;
-  color: #fff;
-}
-
-body[data-tema="branco"] .barra div {
-  background: #000;
-}
-
-body[data-tema="branco"] .icone {
-  background: #f3f4f6;
-  color: #000;
-}
-
-body[data-tema="branco"] .card {
-  border: 1px solid #ddd;
-}
+body[data-tema="branco"] { background: #fff; color: #000; }
+body[data-tema="branco"] .sidebar { background: #fff; border-right: 2px solid #000; }
+body[data-tema="branco"] .logo { color: #000; }
+body[data-tema="branco"] .side-btn { color: #000; }
+body[data-tema="branco"] .side-btn.active { background: #000; color: #fff; }
+body[data-tema="branco"] .btn-azul { background: #000; color: #fff; }
+body[data-tema="branco"] .barra div { background: #000; }
+body[data-tema="branco"] .icone { background: #f3f4f6; color: #000; }
+body[data-tema="branco"] .card { border: 1px solid #ddd; }
 
 /* Financas */
-.fin-positivo {
-  color: #16a34a;
-  font-weight: bold;
-}
-
-.fin-negativo {
-  color: #dc2626;
-  font-weight: bold;
-}
-
-.fin-caixa {
-  background: #0f172a;
-  color: #fff;
-}
-
-.fin-caixa h2 {
-  color: #fff;
-}
-
-.fin-caixa p {
-  color: #cbd5e1;
-}
-
-.badge-entrada {
-  background: #dcfce7;
-  color: #15803d;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.badge-saida {
-  background: #fee2e2;
-  color: #dc2626;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.fin-card-entrada {
-  border-top: 4px solid #16a34a;
-}
-
-.fin-card-saida {
-  border-top: 4px solid #dc2626;
-}
-
-.fin-card-lucro {
-  border-top: 4px solid #1d4ed8;
-}
-
-.fin-card-caixa {
-  background: #0f172a;
-  color: #fff;
-  border-top: 4px solid #000;
-}
+.fin-positivo { color: #16a34a; font-weight: bold; }
+.fin-negativo { color: #dc2626; font-weight: bold; }
+.fin-caixa { background: #0f172a; color: #fff; }
+.fin-caixa h2 { color: #fff; }
+.fin-caixa p { color: #cbd5e1; }
+.badge-entrada { background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.badge-saida { background: #fee2e2; color: #dc2626; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.fin-card-entrada { border-top: 4px solid #16a34a; }
+.fin-card-saida { border-top: 4px solid #dc2626; }
+.fin-card-lucro { border-top: 4px solid #1d4ed8; }
+.fin-card-caixa { background: #0f172a; color: #fff; border-top: 4px solid #000; }
 
 /* Responsivo */
 @media (max-width: 900px) {
-  .app-layout {
-    flex-direction: column !important;
-  }
-
-  .sidebar {
-    display: none !important;
-    width: 100% !important;
-    padding: 14px 0 !important;
-  }
-
-  .sidebar.mostrar {
-    display: block !important;
-  }
-
-  .main {
-    padding: 12px !important;
-    width: 100% !important;
-  }
-
-  .cards4 {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 10px;
-  }
-
-  .grid2,
-  .grid3,
-  .layout-caixa {
-    grid-template-columns: 1fr !important;
-  }
-
-  .grid {
-    grid-template-columns: 1fr 1fr !important;
-  }
-
-  .topo {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-  }
-
-  .topo input {
-    width: 100% !important;
-  }
-
-  .login-box {
-    margin: 20px 12px !important;
-  }
-
-  table {
-    font-size: 12px;
-  }
-
-  th,
-  td {
-    padding: 6px 4px;
-  }
-}
-.fin-positivo {
-  color: #16a34a;
-  font-weight: bold;
-}
-
-.fin-negativo {
-  color: #dc2626;
-  font-weight: bold;
-}
-
-.fin-caixa {
-  background: #0f172a;
-  color: #fff;
-}
-
-.fin-card-entrada {
-  border-top: 4px solid #16a34a;
-}
-
-.fin-card-saida {
-  border-top: 4px solid #dc2626;
-}
-
-.fin-card-lucro {
-  border-top: 4px solid #1d4ed8;
-}
-
-.fin-card-caixa {
-  background: #0f172a;
-  color: #fff;
-  border-top: 4px solid #000;
+  .app-layout { flex-direction: column !important; }
+  .sidebar { display: none !important; width: 100% !important; padding: 14px 0 !important; }
+  .sidebar.mostrar { display: block !important; }
+  .main { padding: 12px !important; width: 100% !important; }
+  .cards4 { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .grid2, .grid3, .layout-caixa { grid-template-columns: 1fr !important; }
+  .grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .card.prod img { height: 100px; }
+  .topo { flex-direction: column !important; align-items: flex-start !important; }
+  .topo input { width: 100% !important; }
+  .login-box { margin: 20px 12px !important; }
+  table { font-size: 12px; }
+  th, td { padding: 6px 4px; }
 }
