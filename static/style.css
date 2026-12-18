@@ -595,3 +595,35 @@ body[data-tema="branco"] .card {
     padding: 6px 4px;
   }
 }
+.fin-positivo {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.fin-negativo {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.fin-caixa {
+  background: #0f172a;
+  color: #fff;
+}
+
+.fin-card-entrada {
+  border-top: 4px solid #16a34a;
+}
+
+.fin-card-saida {
+  border-top: 4px solid #dc2626;
+}
+
+.fin-card-lucro {
+  border-top: 4px solid #1d4ed8;
+}
+
+.fin-card-caixa {
+  background: #0f172a;
+  color: #fff;
+  border-top: 4px solid #000;
+}
