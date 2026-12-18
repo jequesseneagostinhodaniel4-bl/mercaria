@@ -28,7 +28,6 @@ async function supabaseSync() {
     const produtosNuvem = await supabaseGet("produtos");
     const vendasNuvem = await supabaseGet("vendas");
     const saidasNuvem = await supabaseGet("saidas");
-
     if (Array.isArray(produtosNuvem) && produtosNuvem.length > 0) {
       produtos = produtosNuvem;
     }
@@ -38,11 +37,9 @@ async function supabaseSync() {
     if (Array.isArray(saidasNuvem) && saidasNuvem.length > 0) {
       saidas = saidasNuvem;
     }
-
     localStorage.setItem("produtos", JSON.stringify(produtos));
     localStorage.setItem("vendas", JSON.stringify(vendas));
     localStorage.setItem("saidas", JSON.stringify(saidas));
-
     renderTudo();
   } catch (e) {
     console.log("Sem internet, a usar dados locais");
