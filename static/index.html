@@ -11,10 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Mercearia" />
-    <link rel="apple-touch-icon" href="icon-192.png" />
-    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.jpg" />
+    <link rel="icon" type="image/jpeg" href="icon-192.jpg" />
   </head>
-
   <body data-tema="azul">
     <div id="loginPage" class="login-box">
       <h2>MERCEARIA</h2>
@@ -22,25 +21,13 @@
       <input id="u" placeholder="Numero de telefone: Ex: 840000000" />
       <input id="p" type="password" placeholder="Senha que o Admin criou" />
       <button class="btn-azul" style="width: 100%" onclick="login()">ENTRAR</button>
-      <button
-        id="btnInstalar"
-        onclick="instalarApp()"
-        style="width: 100%; margin-top: 10px; padding: 12px; border-radius: 10px; border: 0; background: #16a34a; color: #fff; font-weight: bold; display: none"
-      >
-        INSTALAR APLICATIVO
-      </button>
-      <p style="font-size: 13px; color: #666">
-        Sem conta? Fala com o Administrador para criar a tua conta.
-      </p>
+      <button id="btnInstalar" onclick="instalarApp()" style="width: 100%; margin-top: 10px; padding: 12px; border-radius: 10px; border: 0; background: #16a34a; color: #fff; font-weight: bold; display: none">INSTALAR APLICATIVO</button>
+      <p style="font-size: 13px; color: #666">Sem conta? Fala com o Administrador para criar a tua conta.</p>
       <p id="loginErro" style="color: red"></p>
       <p id="comoInstalar" style="font-size: 12px; color: #666"></p>
     </div>
-
     <div id="app" class="hidden">
-      <button id="btnMenu" onclick="toggleMenu()">
-        MENU - Carrega aqui para ver as outras partes
-      </button>
-
+      <button id="btnMenu" onclick="toggleMenu()">MENU - Carrega aqui para ver as outras partes</button>
       <div class="app-layout">
         <aside class="sidebar">
           <h2 class="logo">Mercearia</h2>
@@ -55,14 +42,9 @@
           <button class="side-btn" id="m-fin" onclick="irPara('fin')">Financas</button>
           <button class="side-btn" id="m-fecho" onclick="irPara('fecho')">Fecho do Dia</button>
           <button class="side-btn" id="m-hist" onclick="irPara('hist')">Historico do Sistema</button>
-
           <div style="margin-top: 20px; padding: 0 14px">
             <label style="color: #fff; font-size: 13px">Cor do Tema</label>
-            <select
-              id="seletorTema"
-              onchange="mudarTema(this.value)"
-              style="width: 100%; padding: 8px; border-radius: 8px; margin-top: 6px"
-            >
+            <select id="seletorTema" onchange="mudarTema(this.value)" style="width: 100%; padding: 8px; border-radius: 8px; margin-top: 6px">
               <option value="azul">Azul</option>
               <option value="verde">Verde Escuro</option>
               <option value="roxo">Roxo</option>
@@ -70,640 +52,107 @@
               <option value="preto">Preto</option>
               <option value="branco">Branco</option>
             </select>
-
             <div style="margin-top: 14px; display: flex; align-items: center; gap: 8px">
-              <img
-                id="fotoSidebar"
-                src=""
-                style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #fff"
-              />
-              <div>
-                <b id="nomeSidebar" style="color: #fff; font-size: 13px">Administrador</b><br />
-                <small style="color: #aaa" id="cargoSidebar">Administrador</small>
-              </div>
+              <img id="fotoSidebar" src="" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #fff" />
+              <div><b id="nomeSidebar" style="color: #fff; font-size: 13px">Administrador</b><br /><small style="color: #aaa" id="cargoSidebar">Administrador</small></div>
             </div>
-
-            <button
-              onclick="abrirPerfil()"
-              style="width: 100%; margin-top: 10px; padding: 8px; border-radius: 8px; border: 0; background: #fff; color: #0f172a; font-weight: bold; cursor: pointer"
-            >
-              Meu Perfil
-            </button>
-            <button
-              onclick="sair()"
-              style="width: 100%; margin-top: 8px; padding: 8px; border-radius: 8px; border: 1px solid #fff; background: transparent; color: #fff; cursor: pointer"
-            >
-              Sair
-            </button>
+            <button onclick="abrirPerfil()" style="width: 100%; margin-top: 10px; padding: 8px; border-radius: 8px; border: 0; background: #fff; color: #0f172a; font-weight: bold; cursor: pointer">Meu Perfil</button>
+            <button onclick="sair()" style="width: 100%; margin-top: 8px; padding: 8px; border-radius: 8px; border: 1px solid #fff; background: transparent; color: #fff; cursor: pointer">Sair</button>
           </div>
         </aside>
-
         <main class="main">
           <div id="sec-dash">
-            <div class="topo">
-              <div>
-                <h1>Visao geral</h1>
-                <p></p>
-              </div>
-              <div style="display: flex; gap: 10px">
-                <input
-                  id="pesqDash"
-                  placeholder="Pesquisar produto..."
-                  style="width: 220px"
-                  oninput="renderProdutos()"
-                />
-                <button class="btn-azul" onclick="mostrar('caixa')">+ Nova venda</button>
-              </div>
-            </div>
-
+            <div class="topo"><div><h1>Visao geral</h1><p></p></div><div style="display: flex; gap: 10px"><input id="pesqDash" placeholder="Pesquisar produto..." style="width: 220px" oninput="renderProdutos()" /><button class="btn-azul" onclick="mostrar('caixa')">+ Nova venda</button></div></div>
             <div class="cards4">
-              <div class="card">
-                <div class="card-top"><span>Receita de hoje</span><span class="icone">MT</span></div>
-                <h2 id="d-receita">0 MT</h2>
-                <p class="verde">0% face a ontem</p>
-              </div>
-              <div class="card">
-                <div class="card-top"><span>Vendas</span><span class="icone">Carrinho</span></div>
-                <h2 id="d-vendas">0</h2>
-                <p class="verde">0% face a ontem</p>
-              </div>
-              <div class="card">
-                <div class="card-top"><span>Lucro estimado</span><span class="icone">Grafico</span></div>
-                <h2 id="d-lucro">0 MT</h2>
-                <p>Margem de 24%</p>
-              </div>
-              <div class="card">
-                <div class="card-top"><span>Alertas de stock</span><span class="icone">Caixa</span></div>
-                <h2 id="d-alerta">0</h2>
-                <p class="vermelho">Requer reposicao</p>
-              </div>
+              <div class="card"><div class="card-top"><span>Receita de hoje</span><span class="icone">MT</span></div><h2 id="d-receita">0 MT</h2><p class="verde">0% face a ontem</p></div>
+              <div class="card"><div class="card-top"><span>Vendas</span><span class="icone">Carrinho</span></div><h2 id="d-vendas">0</h2><p class="verde">0% face a ontem</p></div>
+              <div class="card"><div class="card-top"><span>Lucro estimado</span><span class="icone">Grafico</span></div><h2 id="d-lucro">0 MT</h2><p>Margem de 24%</p></div>
+              <div class="card"><div class="card-top"><span>Alertas de stock</span><span class="icone">Caixa</span></div><h2 id="d-alerta">0</h2><p class="vermelho">Requer reposicao</p></div>
             </div>
-
             <div class="grid3">
-              <div class="card">
-                <h3>Produtos mais vendidos</h3>
-                <div style="margin-top: 12px"><p>Sem vendas ainda</p></div>
-              </div>
-              <div class="card">
-                <h3>Stock critico</h3>
-                <div id="d-baixo" style="margin-top: 12px"></div>
-              </div>
-              <div class="card">
-                <h3>Ultimas vendas</h3>
-                <div id="d-ultimas" style="margin-top: 12px"></div>
-              </div>
+              <div class="card"><h3>Produtos mais vendidos</h3><div style="margin-top: 12px"><p>Sem vendas ainda</p></div></div>
+              <div class="card"><h3>Stock critico</h3><div id="d-baixo" style="margin-top: 12px"></div></div>
+              <div class="card"><h3>Ultimas vendas</h3><div id="d-ultimas" style="margin-top: 12px"></div></div>
             </div>
           </div>
-
           <div id="sec-caixa" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Ponto de venda</h1>
-                <p>Selecione um produto para vender</p>
-              </div>
-              <input
-                id="pesq"
-                placeholder="Pesquisar produto..."
-                style="width: 250px"
-                oninput="renderProdutos()"
-              />
-            </div>
-            <div class="layout-caixa">
-              <div><div class="grid" id="listaProd"></div></div>
-              <div class="card">
-                <h3>CAIXA</h3>
-                <div id="carrinho"></div>
-                <hr />
-                <div class="flex-between">
-                  <b>TOTAL</b><b id="total" style="font-size: 22px">0 MT</b>
-                </div>
-                <button class="btn-azul" style="width: 100%; margin: 6px 0" onclick="salvarPedido()">
-                  Salvar Pedido
-                </button>
-                <button class="btn-verde" style="width: 100%" onclick="abrirFinalizar()">
-                  FINALIZAR VENDA
-                </button>
-                <button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="limparCarrinho()">
-                  Limpar
-                </button>
-              </div>
-            </div>
+            <div class="topo"><div><h1>Ponto de venda</h1><p>Selecione um produto para vender</p></div><input id="pesq" placeholder="Pesquisar produto..." style="width: 250px" oninput="renderProdutos()" /></div>
+            <div class="layout-caixa"><div><div class="grid" id="listaProd"></div></div><div class="card"><h3>CAIXA</h3><div id="carrinho"></div><hr /><div class="flex-between"><b>TOTAL</b><b id="total" style="font-size: 22px">0 MT</b></div><button class="btn-azul" style="width: 100%; margin: 6px 0" onclick="salvarPedido()">Salvar Pedido</button><button class="btn-verde" style="width: 100%" onclick="abrirFinalizar()">FINALIZAR VENDA</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="limparCarrinho()">Limpar</button></div></div>
           </div>
-
           <div id="sec-prod" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Inventario</h1>
-                <p>Gestao de produtos</p>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap">
-                <button class="btn-verde" onclick="exportarBackup()">Exportar Backup</button>
-                <label
-                  style="background: #0f172a; color: #fff; padding: 14px 18px; border-radius: 10px; font-weight: bold; cursor: pointer"
-                >
-                  Importar Backup
-                  <input
-                    type="file"
-                    id="fileBackup"
-                    accept=".json"
-                    onchange="importarBackup(event)"
-                    style="display: none"
-                  />
-                </label>
-                <button class="btn-azul" onclick="abrirAddProd()">+ Novo Produto</button>
-              </div>
-            </div>
-            <input id="pesqProd" placeholder="Buscar produto..." oninput="renderTabelaProd()" />
-            <br /><br />
-            <div class="card">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Foto</th>
-                    <th>Produto</th>
-                    <th>Categoria</th>
-                    <th>Stock</th>
-                    <th>Preco</th>
-                    <th>Acao</th>
-                  </tr>
-                </thead>
-                <tbody id="tabelaProd"></tbody>
-              </table>
-            </div>
+            <div class="topo"><div><h1>Inventario</h1><p>Gestao de produtos</p></div><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn-verde" onclick="exportarBackup()">Exportar Backup</button><label style="background: #0f172a; color: #fff; padding: 14px 18px; border-radius: 10px; font-weight: bold; cursor: pointer">Importar Backup<input type="file" id="fileBackup" accept=".json" onchange="importarBackup(event)" style="display: none" /></label><button class="btn-azul" onclick="abrirAddProd()">+ Novo Produto</button></div></div>
+            <input id="pesqProd" placeholder="Buscar produto..." oninput="renderTabelaProd()" /><br /><br />
+            <div class="card"><table><thead><tr><th>Foto</th><th>Produto</th><th>Categoria</th><th>Stock</th><th>Preco</th><th>Acao</th></tr></thead><tbody id="tabelaProd"></tbody></table></div>
           </div>
-
           <div id="sec-stock" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Stock</h1>
-                <p>Controlo de stock</p>
-              </div>
-            </div>
-            <div class="cards4">
-              <div class="card"><b>Total Produtos</b><h2 id="s1"></h2></div>
-              <div class="card"><b>Valor em Stock</b><h2 id="s2"></h2></div>
-              <div class="card"><b>Baixo Stock</b><h2 id="s3"></h2></div>
-              <div class="card"><b>Valor Potencial</b><h2 id="s4"></h2></div>
-            </div>
-            <br />
-            <div class="card">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Produto</th>
-                    <th>Categoria</th>
-                    <th>Validade</th>
-                    <th>Qtd</th>
-                    <th>Preco</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="tabelaStock"></tbody>
-              </table>
-            </div>
+            <div class="topo"><div><h1>Stock</h1><p>Controlo de stock</p></div></div>
+            <div class="cards4"><div class="card"><b>Total Produtos</b><h2 id="s1"></h2></div><div class="card"><b>Valor em Stock</b><h2 id="s2"></h2></div><div class="card"><b>Baixo Stock</b><h2 id="s3"></h2></div><div class="card"><b>Valor Potencial</b><h2 id="s4"></h2></div></div><br />
+            <div class="card"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Validade</th><th>Qtd</th><th>Preco</th><th>Status</th></tr></thead><tbody id="tabelaStock"></tbody></table></div>
           </div>
-
           <div id="sec-lotes" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Lotes</h1>
-                <p>Gestao de lotes</p>
-              </div>
-              <button class="btn-azul" onclick="abrirAddLote()">+ Novo Lote</button>
-            </div>
-            <div class="card">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Produto</th>
-                    <th>Lote</th>
-                    <th>Fornecedor</th>
-                    <th>Qtd</th>
-                    <th>Custo</th>
-                    <th>Validade</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="tabelaLotes"></tbody>
-              </table>
-            </div>
+            <div class="topo"><div><h1>Lotes</h1><p>Gestao de lotes</p></div><button class="btn-azul" onclick="abrirAddLote()">+ Novo Lote</button></div>
+            <div class="card"><table><thead><tr><th>Produto</th><th>Lote</th><th>Fornecedor</th><th>Qtd</th><th>Custo</th><th>Validade</th><th>Status</th></tr></thead><tbody id="tabelaLotes"></tbody></table></div>
           </div>
-
           <div id="sec-scanner" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Scanner</h1>
-                <p>Scanner de codigo de barras</p>
-              </div>
-            </div>
-            <div class="card" style="text-align: center">
-              <video
-                id="videoScanner"
-                width="100%"
-                style="max-width: 400px; border-radius: 12px; background: #000"
-              ></video>
-              <br /><br />
-              <button class="btn-verde" onclick="ligarScanner()">Ligar Camera</button>
-              <button class="btn-cinza" onclick="desligarScanner()">Desligar</button>
-              <br /><br />
-              <input
-                id="codigoManual"
-                placeholder="Ou digita o codigo Ex: 123456"
-                style="max-width: 300px"
-              />
-              <button class="btn-azul" onclick="buscarPorCodigo()" style="margin-top: 8px">
-                Buscar Produto
-              </button>
-              <p id="resultadoScanner"></p>
-            </div>
+            <div class="topo"><div><h1>Scanner</h1><p>Scanner de codigo de barras</p></div></div>
+            <div class="card" style="text-align: center"><video id="videoScanner" width="100%" style="max-width: 400px; border-radius: 12px; background: #000"></video><br /><br /><button class="btn-verde" onclick="ligarScanner()">Ligar Camera</button><button class="btn-cinza" onclick="desligarScanner()">Desligar</button><br /><br /><input id="codigoManual" placeholder="Ou digita o codigo Ex: 123456" style="max-width: 300px" /><button class="btn-azul" onclick="buscarPorCodigo()" style="margin-top: 8px">Buscar Produto</button><p id="resultadoScanner"></p></div>
           </div>
-
           <div id="sec-func" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Clientes / Funcionarios</h1>
-                <p>So Administrador cria contas.</p>
-              </div>
-              <button class="btn-azul" onclick="abrirAddFunc()">+ Novo Funcionario</button>
-            </div>
+            <div class="topo"><div><h1>Clientes / Funcionarios</h1><p>So Administrador cria contas.</p></div><button class="btn-azul" onclick="abrirAddFunc()">+ Novo Funcionario</button></div>
             <div class="grid" id="listaFunc"></div>
           </div>
-
           <div id="sec-rel" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Relatorios</h1>
-                <p>Vendas, Top Produtos, DRE, Fiscal IVA</p>
-              </div>
-              <div>
-                <button class="btn-azul" onclick="window.print()">Imprimir / PDF</button>
-                <button class="btn-verde" onclick="exportarExcel()">Exportar Excel</button>
-                <button class="btn-verde" onclick="exportarBackup()">Backup</button>
-              </div>
-            </div>
-            <div class="cards4">
-              <div class="card"><b>Vendas Hoje</b><h2 id="r1">0 MT</h2></div>
-              <div class="card"><b>N. Vendas</b><h2 id="r2">0</h2></div>
-              <div class="card"><b>Lucro Estimado (DRE)</b><h2 id="r3">0 MT</h2></div>
-              <div class="card"><b>IVA (16%)</b><h2 id="r4">0 MT</h2></div>
-            </div>
-            <div class="card">
-              <h3>DRE - Demonstracao de Resultados</h3>
-              <p>
-                Receita Total: <b id="dre-receita">0 MT</b> | Custo:
-                <b id="dre-custo">0 MT</b> | IVA: <b id="dre-iva">0 MT</b> | Lucro
-                Liquido: <b id="dre-lucro">0 MT</b> | Mes Anterior:
-                <b id="dre-anterior">0 MT</b>
-              </p>
-            </div>
-            <br />
-            <div class="card">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Data</th>
-                    <th>Itens</th>
-                    <th>Pagamento</th>
-                    <th>Total</th>
-                  </tr>
-                </thead>
-                <tbody id="tabelaVendas"></tbody>
-              </table>
-            </div>
+            <div class="topo"><div><h1>Relatorios</h1><p>Vendas, Top Produtos, DRE, Fiscal IVA</p></div><div><button class="btn-azul" onclick="window.print()">Imprimir / PDF</button><button class="btn-verde" onclick="exportarExcel()">Exportar Excel</button><button class="btn-verde" onclick="exportarBackup()">Backup</button></div></div>
+            <div class="cards4"><div class="card"><b>Vendas Hoje</b><h2 id="r1">0 MT</h2></div><div class="card"><b>N. Vendas</b><h2 id="r2">0</h2></div><div class="card"><b>Lucro Estimado (DRE)</b><h2 id="r3">0 MT</h2></div><div class="card"><b>IVA (16%)</b><h2 id="r4">0 MT</h2></div></div>
+            <div class="card"><h3>DRE - Demonstracao de Resultados</h3><p>Receita Total: <b id="dre-receita">0 MT</b> | Custo: <b id="dre-custo">0 MT</b> | IVA: <b id="dre-iva">0 MT</b> | Lucro Liquido: <b id="dre-lucro">0 MT</b> | Mes Anterior: <b id="dre-anterior">0 MT</b></p></div><br />
+            <div class="card"><table><thead><tr><th>Data</th><th>Itens</th><th>Pagamento</th><th>Total</th></tr></thead><tbody id="tabelaVendas"></tbody></table></div>
           </div>
-
           <div id="sec-fin" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Financas</h1>
-                <p>Entradas, saidas e lucro real</p>
-              </div>
-              <button class="btn-verde" onclick="addSaida()">+ Adicionar Saida</button>
-            </div>
+            <div class="topo"><div><h1>Financas</h1><p>Entradas, saidas e lucro real</p></div><button class="btn-verde" onclick="addSaida()">+ Adicionar Saida</button></div>
             <div class="cards4">
-              <div class="card fin-card-entrada">
-                <b>Entradas</b>
-                <h2 id="fin-entradas" style="color: #16a34a">0 MT</h2>
-                <p>Total das vendas</p>
-              </div>
-              <div class="card fin-card-saida">
-                <b>Saidas</b>
-                <h2 id="fin-saidas" style="color: #dc2626">0 MT</h2>
-                <p>Total dos gastos</p>
-              </div>
-              <div class="card fin-card-lucro">
-                <b>Lucro Real</b>
-                <h2 id="fin-lucro">0 MT</h2>
-                <p>Entradas - Saidas</p>
-              </div>
-              <div class="card fin-card-caixa">
-                <b>Caixa Atual</b>
-                <h2 id="fin-caixa" style="color: #fff">0 MT</h2>
-                <p>Dinheiro disponivel</p>
-              </div>
-            </div>
-            <br />
+              <div class="card fin-card-entrada"><b>Entradas</b><h2 id="fin-entradas" style="color: #16a34a">0 MT</h2><p>Total das vendas</p></div>
+              <div class="card fin-card-saida"><b>Saidas</b><h2 id="fin-saidas" style="color: #dc2626">0 MT</h2><p>Total dos gastos</p></div>
+              <div class="card fin-card-lucro"><b>Lucro Real</b><h2 id="fin-lucro">0 MT</h2><p>Entradas - Saidas</p></div>
+              <div class="card fin-card-caixa"><b>Caixa Atual</b><h2 id="fin-caixa" style="color: #fff">0 MT</h2><p>Dinheiro disponivel</p></div>
+            </div><br />
             <div class="grid2">
-              <div class="card">
-                <h3>Dinheiro vs M-Pesa</h3>
-                <br />
-                <div class="flex-between">
-                  <span>Dinheiro</span><b id="fin-dinheiro">0 MT</b>
-                </div>
-                <br />
-                <div class="flex-between">
-                  <span>M-Pesa / e-Mola / Cartao</span><b id="fin-mpesa">0 MT</b>
-                </div>
-              </div>
-              <div class="card">
-                <h3>Fluxo de Caixa</h3>
-                <p style="color: #64748b">
-                  Todas as entradas e saidas num so lugar. O lucro ja nao e estimado, e real.
-                </p>
-                <div class="barra"><div style="width: 70%"></div></div>
-                <p style="font-size: 13px; color: #16a34a" id="syncStatus">
-                  Sincronizacao: Ligada
-                </p>
-              </div>
-            </div>
-            <br />
-            <div class="card">
-              <h3>Historico de Saidas</h3>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Data</th>
-                    <th>Descricao</th>
-                    <th>Categoria</th>
-                    <th>Valor</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody id="tabelaSaidas"></tbody>
-              </table>
-            </div>
+              <div class="card"><h3>Dinheiro vs M-Pesa</h3><br /><div class="flex-between"><span>Dinheiro</span><b id="fin-dinheiro">0 MT</b></div><br /><div class="flex-between"><span>M-Pesa / e-Mola / Cartao</span><b id="fin-mpesa">0 MT</b></div></div>
+              <div class="card"><h3>Fluxo de Caixa</h3><p style="color: #64748b">Todas as entradas e saidas num so lugar. O lucro ja nao e estimado, e real.</p><div class="barra"><div style="width: 70%"></div></div><p style="font-size: 13px; color: #16a34a" id="syncStatus">Sincronizacao: Ligada</p></div>
+            </div><br />
+            <div class="card"><h3>Historico de Saidas</h3><table><thead><tr><th>Data</th><th>Descricao</th><th>Categoria</th><th>Valor</th><th></th></tr></thead><tbody id="tabelaSaidas"></tbody></table></div>
           </div>
-
           <div id="sec-fecho" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Fecho do Dia</h1>
-                <p>Fecha o caixa de hoje</p>
-              </div>
-              <button class="btn-azul" onclick="imprimirFecho()">Imprimir Fecho do Dia</button>
-            </div>
-            <div class="cards4">
-              <div class="card"><b>Total Vendido Hoje</b><h2 id="fecho-total">0 MT</h2></div>
-              <div class="card"><b>Dinheiro</b><h2 id="fecho-dinheiro">0 MT</h2></div>
-              <div class="card"><b>M-Pesa + e-Mola</b><h2 id="fecho-mpesa">0 MT</h2></div>
-              <div class="card">
-                <b>Lucro do Dia</b><h2 id="fecho-lucro" style="color: green">0 MT</h2>
-              </div>
-            </div>
-            <div class="card">
-              <h3>Resumo</h3>
-              <p>Numero de Vendas: <b id="fecho-qtd">0</b></p>
-              <p>Data: <b id="fecho-data"></b></p>
-              <p>Fechado por: <b id="fecho-por"></b></p>
-              <p>IVA 16%: <b id="fecho-iva">0 MT</b></p>
-              <p>
-                Valor em Caixa para entregar:
-                <b id="fecho-entregar" style="color: green">0 MT</b>
-              </p>
-            </div>
-            <br />
-            <div>
-              <button class="btn-verde" onclick="confirmarFechoDia()">
-                Fechar o Dia e Guardar no Historico
-              </button>
-              <button class="btn-cinza" onclick="window.print()">Imprimir / PDF</button>
-            </div>
+            <div class="topo"><div><h1>Fecho do Dia</h1><p>Fecha o caixa de hoje</p></div><button class="btn-azul" onclick="imprimirFecho()">Imprimir Fecho do Dia</button></div>
+            <div class="cards4"><div class="card"><b>Total Vendido Hoje</b><h2 id="fecho-total">0 MT</h2></div><div class="card"><b>Dinheiro</b><h2 id="fecho-dinheiro">0 MT</h2></div><div class="card"><b>M-Pesa + e-Mola</b><h2 id="fecho-mpesa">0 MT</h2></div><div class="card"><b>Lucro do Dia</b><h2 id="fecho-lucro" style="color: green">0 MT</h2></div></div>
+            <div class="card"><h3>Resumo</h3><p>Numero de Vendas: <b id="fecho-qtd">0</b></p><p>Data: <b id="fecho-data"></b></p><p>Fechado por: <b id="fecho-por"></b></p><p>IVA 16%: <b id="fecho-iva">0 MT</b></p><p>Valor em Caixa para entregar: <b id="fecho-entregar" style="color: green">0 MT</b></p></div><br />
+            <div><button class="btn-verde" onclick="confirmarFechoDia()">Fechar o Dia e Guardar no Historico</button><button class="btn-cinza" onclick="window.print()">Imprimir / PDF</button></div>
           </div>
-
           <div id="sec-hist" class="hidden">
-            <div class="topo">
-              <div>
-                <h1>Historico do Sistema</h1>
-                <p>Tudo que aconteceu</p>
-              </div>
-              <div>
-                <button class="btn-azul" onclick="exportarExcel()">Exportar Excel</button>
-                <button
-                  onclick="apagarHistorico()"
-                  style="background: #dc2626; color: #fff; border: 0; padding: 11px 18px; border-radius: 10px; font-weight: bold"
-                >
-                  Apagar Toda a Historia
-                </button>
-              </div>
-            </div>
-            <div style="display: flex; gap: 10px; margin-bottom: 12px">
-              <input
-                id="pesqHist"
-                placeholder="Pesquisar no historico..."
-                oninput="renderHistorico()"
-                style="width: 70%"
-              />
-              <select id="filtroHist" onchange="renderHistorico()" style="width: 28%">
-                <option value="">Todos os tipos</option>
-                <option value="Venda">Vendas</option>
-                <option value="Login">Logins</option>
-                <option value="Conta">Contas Criadas</option>
-                <option value="Demitido">Demissoes</option>
-                <option value="Fecho">Fecho do Dia</option>
-                <option value="Produto">Produtos</option>
-                <option value="Saida">Saidas</option>
-              </select>
-            </div>
-            <div class="card">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Data e Hora</th>
-                    <th>Quem fez</th>
-                    <th>Tipo</th>
-                    <th>Detalhe</th>
-                  </tr>
-                </thead>
-                <tbody id="tabelaHist"></tbody>
-              </table>
-            </div>
-            <br />
-            <div class="card">
-              <h3>Relatorio Completo</h3>
-              <p>
-                Total de Vendas no Historico: <b id="hist-vendas">0</b> | Valor Total:
-                <b id="hist-valor">0 MT</b>
-              </p>
-              <p>
-                Total Demitidos: <b id="hist-demitidos">0</b> | Ativos:
-                <b id="hist-ativos">0</b> | Fechos: <b id="hist-fechos">0</b>
-              </p>
-            </div>
+            <div class="topo"><div><h1>Historico do Sistema</h1><p>Tudo que aconteceu</p></div><div><button class="btn-azul" onclick="exportarExcel()">Exportar Excel</button><button onclick="apagarHistorico()" style="background: #dc2626; color: #fff; border: 0; padding: 11px 18px; border-radius: 10px; font-weight: bold">Apagar Toda a Historia</button></div></div>
+            <div style="display: flex; gap: 10px; margin-bottom: 12px"><input id="pesqHist" placeholder="Pesquisar no historico..." oninput="renderHistorico()" style="width: 70%" /><select id="filtroHist" onchange="renderHistorico()" style="width: 28%"><option value="">Todos os tipos</option><option value="Venda">Vendas</option><option value="Login">Logins</option><option value="Conta">Contas Criadas</option><option value="Demitido">Demissoes</option><option value="Fecho">Fecho do Dia</option><option value="Produto">Produtos</option><option value="Saida">Saidas</option></select></div>
+            <div class="card"><table><thead><tr><th>Data e Hora</th><th>Quem fez</th><th>Tipo</th><th>Detalhe</th></tr></thead><tbody id="tabelaHist"></tbody></table></div><br />
+            <div class="card"><h3>Relatorio Completo</h3><p>Total de Vendas no Historico: <b id="hist-vendas">0</b> | Valor Total: <b id="hist-valor">0 MT</b></p><p>Total Demitidos: <b id="hist-demitidos">0</b> | Ativos: <b id="hist-ativos">0</b> | Fechos: <b id="hist-fechos">0</b></p></div>
           </div>
         </main>
       </div>
     </div>
-
-    <div class="modal" id="modalFinal">
-      <div class="box">
-        <h3>Finalizar Venda</h3>
-        <p>Total: <b id="fTotal"></b> | Itens: <b id="fItens"></b></p>
-        <select id="metodo">
-          <option>Dinheiro</option>
-          <option>M-Pesa</option>
-          <option>e-Mola</option>
-          <option>Cartao</option>
-        </select>
-        <label>Valor Recebido (MT)</label>
-        <input id="recebido" type="number" oninput="calcTroco()" />
-        <div class="flex-between">
-          <span>Recebido: <b id="vRecebido">0 MT</b></span>
-          <span>Troco: <b id="vTroco">0 MT</b></span>
-        </div>
-        <button class="btn-verde" style="width: 100%; margin-top: 10px" onclick="confirmarVenda()">
-          Confirmar Pagamento
-        </button>
-        <button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalFinal')">
-          Cancelar
-        </button>
-      </div>
-    </div>
-
-    <div class="modal" id="modalProd">
-      <div class="box">
-        <h3>Adicionar Novo Produto</h3>
-        <input id="nNome" placeholder="Nome do Produto" />
-        <input id="nCat" placeholder="Categoria" />
-        <input id="nPreco" type="number" placeholder="Preco de Venda (MT)" />
-        <input id="nCusto" type="number" placeholder="Preco de Custo (MT)" />
-        <input id="nStock" type="number" placeholder="Quantidade em Stock" />
-        <input id="nVal" type="date" />
-        <label style="font-size: 13px">Foto do produto - Escolher da galeria</label>
-        <input id="nImgFile" type="file" accept="image/*" onchange="lerFotoProduto(event)" />
-        <input id="nImg" type="hidden" />
-        <img
-          id="previewImg"
-          style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; display: none"
-        />
-        <button class="btn-verde" style="width: 100%; margin-top: 10px" onclick="salvarProd()">
-          Adicionar Produto
-        </button>
-        <button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalProd')">
-          Cancelar
-        </button>
-      </div>
-    </div>
-
-    <div class="modal" id="modalPerfil">
-      <div class="box" style="text-align: center">
-        <h3>Meu Perfil</h3>
-        <img
-          id="perfilFotoPreview"
-          src=""
-          style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; background: #eee"
-        />
-        <label style="font-size: 13px; display: block; margin-top: 10px">
-          Escolher foto da galeria
-        </label>
-        <input id="perfilFotoFile" type="file" accept="image/*" onchange="lerFotoPerfil(event)" />
-        <input id="perfilFoto" type="hidden" />
-        <hr />
-        <div style="text-align: left">
-          <label>Nome</label><input id="perfilNome" />
-          <label>Email</label><input id="perfilEmail" placeholder="Ex: joao@gmail.com" />
-          <label>Meu Numero</label><input id="perfilTel" placeholder="Ex: 879884258" />
-          <label>Nova Senha</label>
-          <input id="perfilSenha" type="password" placeholder="Deixa vazio se nao queres mudar" />
-          <label>Cargo</label><input id="perfilCargo" disabled />
-        </div>
-        <button class="btn-verde" style="width: 100%; margin-top: 10px" onclick="salvarPerfil()">
-          Guardar Alteracoes
-        </button>
-        <button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalPerfil')">
-          Cancelar
-        </button>
-      </div>
-    </div>
-
-    <div class="modal" id="modalPedido">
-      <div class="box">
-        <h3>Salvar Pedido</h3>
-        <input id="nomePedido" placeholder="Nome do Pedido Ex: Mesa 4" />
-        <input id="obsPedido" placeholder="Observacao" />
-        <button class="btn-verde" style="width: 100%" onclick="confirmarSalvarPedido()">
-          Adicionar Pedido
-        </button>
-        <button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalPedido')">
-          Cancelar
-        </button>
-      </div>
-    </div>
-
-    <div class="modal" id="modalListaPed">
-      <div class="box">
-        <h3>Pedidos Salvos</h3>
-        <div id="listaPedidos"></div>
-        <button class="btn-cinza" style="width: 100%; margin-top: 10px" onclick="fechar('modalListaPed')">
-          Fechar
-        </button>
-      </div>
-    </div>
-
-    <div class="modal" id="modalFunc">
-      <div class="box">
-        <h3>Novo Funcionario - So Administrador Cria</h3>
-        <input id="fNome" placeholder="Nome completo do funcionario *" />
-        <input id="fEmail" placeholder="Email do funcionario * Ex: joao@gmail.com" />
-        <input id="fTel" placeholder="Numero de telefone * Ex: 879884258" />
-        <input id="fCargo" placeholder="Cargo: Administrador / Operador de Caixa" />
-        <input id="fSenha" type="password" placeholder="Senha do funcionario * Ex: 1234" />
-        <label style="font-size: 13px">Foto - Escolher da galeria</label>
-        <input id="fFotoFile" type="file" accept="image/*" onchange="lerFotoFunc(event)" />
-        <input id="fFoto" type="hidden" />
-        <p style="font-size: 13px; color: #666">
-          O funcionario vai entrar com NUMERO + SENHA.
-        </p>
-        <button class="btn-verde" style="width: 100%" onclick="salvarFunc()">Criar Conta</button>
-        <button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalFunc')">
-          Cancelar
-        </button>
-      </div>
-    </div>
-
-    <div class="modal" id="modalEditFunc">
-      <div class="box">
-        <h3>Editar Funcionario - So Administrador</h3>
-        <input id="eNome" placeholder="Nome" />
-        <input id="eEmail" placeholder="Email" />
-        <input id="eTel" placeholder="Numero" />
-        <input id="eSenha" type="password" placeholder="Senha" />
-        <input id="eCargo" placeholder="Cargo" />
-        <label style="font-size: 13px">Foto - Escolher da galeria</label>
-        <input id="eFotoFile" type="file" accept="image/*" onchange="lerFotoEditFunc(event)" />
-        <input id="eFoto" type="hidden" />
-        <button class="btn-verde" style="width: 100%" onclick="salvarEditFunc()">Guardar</button>
-        <button
-          class="btn-cinza"
-          style="width: 100%; margin-top: 6px"
-          onclick="fechar('modalEditFunc')"
-        >
-          Cancelar
-        </button>
-      </div>
-    </div>
-
+    <div class="modal" id="modalFinal"><div class="box"><h3>Finalizar Venda</h3><p>Total: <b id="fTotal"></b> | Itens: <b id="fItens"></b></p><select id="metodo"><option>Dinheiro</option><option>M-Pesa</option><option>e-Mola</option><option>Cartao</option></select><label>Valor Recebido (MT)</label><input id="recebido" type="number" oninput="calcTroco()" /><div class="flex-between"><span>Recebido: <b id="vRecebido">0 MT</b></span><span>Troco: <b id="vTroco">0 MT</b></span></div><button class="btn-verde" style="width: 100%; margin-top: 10px" onclick="confirmarVenda()">Confirmar Pagamento</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalFinal')">Cancelar</button></div></div>
+    <div class="modal" id="modalProd"><div class="box"><h3>Adicionar Novo Produto</h3><input id="nNome" placeholder="Nome do Produto" /><input id="nCat" placeholder="Categoria" /><input id="nPreco" type="number" placeholder="Preco de Venda (MT)" /><input id="nCusto" type="number" placeholder="Preco de Custo (MT)" /><input id="nStock" type="number" placeholder="Quantidade em Stock" /><input id="nVal" type="date" /><label style="font-size: 13px">Foto do produto - Escolher da galeria</label><input id="nImgFile" type="file" accept="image/*" onchange="lerFotoProduto(event)" /><input id="nImg" type="hidden" /><img id="previewImg" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; display: none" /><button class="btn-verde" style="width: 100%; margin-top: 10px" onclick="salvarProd()">Adicionar Produto</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalProd')">Cancelar</button></div></div>
+    <div class="modal" id="modalPerfil"><div class="box" style="text-align: center"><h3>Meu Perfil</h3><img id="perfilFotoPreview" src="" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; background: #eee" /><label style="font-size: 13px; display: block; margin-top: 10px">Escolher foto da galeria</label><input id="perfilFotoFile" type="file" accept="image/*" onchange="lerFotoPerfil(event)" /><input id="perfilFoto" type="hidden" /><hr /><div style="text-align: left"><label>Nome</label><input id="perfilNome" /><label>Email</label><input id="perfilEmail" placeholder="Ex: joao@gmail.com" /><label>Meu Numero</label><input id="perfilTel" placeholder="Ex: 879884258" /><label>Nova Senha</label><input id="perfilSenha" type="password" placeholder="Deixa vazio se nao queres mudar" /><label>Cargo</label><input id="perfilCargo" disabled /></div><button class="btn-verde" style="width: 100%; margin-top: 10px" onclick="salvarPerfil()">Guardar Alteracoes</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalPerfil')">Cancelar</button></div></div>
+    <div class="modal" id="modalPedido"><div class="box"><h3>Salvar Pedido</h3><input id="nomePedido" placeholder="Nome do Pedido Ex: Mesa 4" /><input id="obsPedido" placeholder="Observacao" /><button class="btn-verde" style="width: 100%" onclick="confirmarSalvarPedido()">Adicionar Pedido</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalPedido')">Cancelar</button></div></div>
+    <div class="modal" id="modalListaPed"><div class="box"><h3>Pedidos Salvos</h3><div id="listaPedidos"></div><button class="btn-cinza" style="width: 100%; margin-top: 10px" onclick="fechar('modalListaPed')">Fechar</button></div></div>
+    <div class="modal" id="modalFunc"><div class="box"><h3>Novo Funcionario - So Administrador Cria</h3><input id="fNome" placeholder="Nome completo do funcionario *" /><input id="fEmail" placeholder="Email do funcionario * Ex: joao@gmail.com" /><input id="fTel" placeholder="Numero de telefone * Ex: 879884258" /><input id="fCargo" placeholder="Cargo: Administrador / Operador de Caixa" /><input id="fSenha" type="password" placeholder="Senha do funcionario * Ex: 1234" /><label style="font-size: 13px">Foto - Escolher da galeria</label><input id="fFotoFile" type="file" accept="image/*" onchange="lerFotoFunc(event)" /><input id="fFoto" type="hidden" /><p style="font-size: 13px; color: #666">O funcionario vai entrar com NUMERO + SENHA.</p><button class="btn-verde" style="width: 100%" onclick="salvarFunc()">Criar Conta</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalFunc')">Cancelar</button></div></div>
+    <div class="modal" id="modalEditFunc"><div class="box"><h3>Editar Funcionario - So Administrador</h3><input id="eNome" placeholder="Nome" /><input id="eEmail" placeholder="Email" /><input id="eTel" placeholder="Numero" /><input id="eSenha" type="password" placeholder="Senha" /><input id="eCargo" placeholder="Cargo" /><label style="font-size: 13px">Foto - Escolher da galeria</label><input id="eFotoFile" type="file" accept="image/*" onchange="lerFotoEditFunc(event)" /><input id="eFoto" type="hidden" /><button class="btn-verde" style="width: 100%" onclick="salvarEditFunc()">Guardar</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalEditFunc')">Cancelar</button></div></div>
     <script src="supabase.js"></script>
     <script src="app.js?v=8"></script>
     <script>
       let promptInstalar = null;
-
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         promptInstalar = e;
         let b = document.getElementById("btnInstalar");
         if (b) b.style.display = "block";
       });
-
       function instalarApp() {
         if (promptInstalar) {
           promptInstalar.prompt();
@@ -714,19 +163,15 @@
         } else {
           let isIPhone = /iPhone|iPad|iPod/.test(navigator.userAgent);
           if (isIPhone) {
-            document.getElementById("comoInstalar").innerText =
-              "No iPhone: Carrega em Partilhar > Adicionar a Tela de Inicio";
+            document.getElementById("comoInstalar").innerText = "No iPhone: Carrega em Partilhar > Adicionar a Tela de Inicio";
           } else {
-            document.getElementById("comoInstalar").innerText =
-              "No Android: Carrega nos 3 pontinhos do Chrome > Adicionar a tela inicial / Instalar app";
+            document.getElementById("comoInstalar").innerText = "No Android: Carrega nos 3 pontinhos do Chrome > Adicionar a tela inicial / Instalar app";
           }
         }
       }
-
       if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("service-worker.js");
+        navigator.serviceWorker.register("sw.js");
       }
-
       window.addEventListener("appinstalled", () => {
         let b = document.getElementById("btnInstalar");
         if (b) b.style.display = "none";
