@@ -23,19 +23,25 @@ async function supabaseInsert(tabela, dados) {
   });
 }
 
-// NOVO - Apagar na nuvem, senão o produto volta
+// CORRIGIDO - Agora avisa se o Supabase bloqueou o apagar
 async function supabaseDelete(tabela, campo, valor) {
   try {
-    await fetch(SUPABASE_URL + "/rest/v1/" + tabela + "?" + campo + "=eq." + encodeURIComponent(valor), {
+    let res = await fetch(SUPABASE_URL + "/rest/v1/" + tabela + "?" + campo + "=eq." + encodeURIComponent(valor), {
       method: "DELETE",
       headers: supabaseHeaders,
     });
+    if (!res.ok) {
+      console.log("Supabase BLOQUEOU apagar", tabela, campo, valor, res.status);
+      // Se bloqueou, guarda na lista de apagados para não voltar neste aparelho
+      // Mas no outro aparelho vai voltar, tens de libertar no Supabase (passo 2 em baixo)
+    }
+    return res.ok;
   } catch (e) {
     console.log("Erro ao apagar na nuvem", e);
+    return false;
   }
 }
 
-// NOVO - Guarda a lista do que já foi apagado, para não voltar
 function getApagados() {
   try {
     return JSON.parse(localStorage.getItem("apagados") || "[]");
@@ -52,7 +58,7 @@ function marcarComoApagado(id) {
   }
 }
 
-// CORRIGIDO - Já não cola por cima e já não traz de volta o que apagaste
+// FINAL - Já não traz de volta o apagado, e limpa os apagados que ainda estão na lista
 async function supabaseSync() {
   try {
     const produtosNuvem = await supabaseGet("produtos");
@@ -61,36 +67,38 @@ async function supabaseSync() {
 
     let apagados = getApagados();
 
-    // PRODUTOS - Junta, não substitui. E tira os apagados.
+    // Limpa já os apagados da lista local, mesmo antes de juntar
+    if (produtos && produtos.length > 0) {
+      produtos = produtos.filter(p => !apagados.includes(String(p.id)) && !apagados.includes(String(p.nome)));
+    }
+
     if (Array.isArray(produtosNuvem)) {
-      // Se o celular está vazio, usa a nuvem
+      // Filtra os apagados da nuvem também
+      let filtrados = produtosNuvem.filter(p => !apagados.includes(String(p.id)) && !apagados.includes(String(p.nome)));
       if (!produtos || produtos.length === 0) {
-        produtos = produtosNuvem.filter(p => !apagados.includes(String(p.id)) && !apagados.includes(String(p.nome)));
+        produtos = filtrados;
       } else {
-        // Se já tens produtos no celular, junta os novos da nuvem sem duplicar e sem trazer os apagados
         let idsLocais = produtos.map(p => String(p.id));
-        produtosNuvem.forEach(p => {
-          if (!idsLocais.includes(String(p.id)) && !apagados.includes(String(p.id)) && !apagados.includes(String(p.nome))) {
+        filtrados.forEach(p => {
+          if (!idsLocais.includes(String(p.id))) {
             produtos.push(p);
           }
         });
       }
     }
 
-    // VENDAS - Junta também, para não perder quem vendeu
     if (Array.isArray(vendasNuvem)) {
       if (!vendas || vendas.length === 0) {
         vendas = vendasNuvem;
       } else {
-        let chaves = vendas.map(v => (v.data || "") + "-" + (v.total || ""));
+        let chaves = vendas.map(v => (v.data || "") + "-" + (v.total || "") + "-" + (v.vendedor || ""));
         vendasNuvem.forEach(v => {
-          let chave = (v.data || "") + "-" + (v.total || "");
+          let chave = (v.data || "") + "-" + (v.total || "") + "-" + (v.vendedor || "");
           if (!chaves.includes(chave)) vendas.push(v);
         });
       }
     }
 
-    // SAIDAS
     if (Array.isArray(saidasNuvem)) {
       if (!saidas || saidas.length === 0) {
         saidas = saidasNuvem;
@@ -100,7 +108,7 @@ async function supabaseSync() {
     localStorage.setItem("produtos", JSON.stringify(produtos));
     localStorage.setItem("vendas", JSON.stringify(vendas));
     localStorage.setItem("saidas", JSON.stringify(saidas));
-    if (typeof renderTudo === "function") renderTudo();
+    if (typeof renderTudo === "function" && typeof user !== "undefined" && user) renderTudo();
   } catch (e) {
     console.log("Sem internet, a usar dados locais");
   }
