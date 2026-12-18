@@ -2,5 +2,13 @@ services:
     - type: web
     name: mercearia-pdv
     env: python
+    plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+    startCommand: gunicorn wsgi:app
+    envVars:
+            - key: SECRET_KEY
+        sync: false
+            - key: ADMIN_TELEFONE
+        value: 840000000
+            - key: ADMIN_PASSWORD
+        sync: false
