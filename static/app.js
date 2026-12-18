@@ -31,6 +31,20 @@ function save() {
   localStorage.setItem("lotes", JSON.stringify(lotes));
   localStorage.setItem("saidas", JSON.stringify(saidas));
   localStorage.setItem("contasReceber", JSON.stringify(contasReceber));
+
+  // Enviar para nuvem se houver internet
+  try {
+    if (typeof supabaseInsert !== "undefined") {
+      if (vendas.length > 0) {
+        supabaseInsert("vendas", vendas[vendas.length - 1]);
+      }
+      if (saidas.length > 0) {
+        supabaseInsert("saidas", saidas[saidas.length - 1]);
+      }
+    }
+  } catch (e) {
+    console.log("Sem internet, guardado so local");
+  }
 }
 
 function limparTel(t) {
@@ -136,6 +150,7 @@ function login() {
   addHistorico("Login", f.nome + " entrou no sistema");
   renderTudo();
   mostrar("dash");
+  if (typeof supabaseSync !== "undefined") supabaseSync();
 }
 
 function sair() {
@@ -393,7 +408,7 @@ function salvarProd() {
     return;
   }
 
-  produtos.push({
+  const novoProduto = {
     id: Date.now(),
     nome: nome,
     cat: document.getElementById("nCat").value || "Mercearia",
@@ -402,7 +417,13 @@ function salvarProd() {
     stock: +document.getElementById("nStock").value || 0,
     validade: document.getElementById("nVal").value || "2027-01-01",
     img: document.getElementById("nImg").value || "",
-  });
+  };
+
+  produtos.push(novoProduto);
+
+  if (typeof supabaseInsert !== "undefined") {
+    supabaseInsert("produtos", novoProduto);
+  }
 
   addHistorico("Produto", "Adicionou produto " + nome + " - " + preco + " MT");
   save();
@@ -961,13 +982,19 @@ function addSaida() {
   if (!valor) return;
   let cat = prompt("Categoria: Stock / Transporte / Salario / Outro") || "Outro";
 
-  saidas.push({
+  const novaSaida = {
     data: new Date().toLocaleString("pt-MZ"),
     descricao: desc,
     categoria: cat,
     valor: valor,
     quem: user ? user.nome : "Sistema",
-  });
+  };
+
+  saidas.push(novaSaida);
+
+  if (typeof supabaseInsert !== "undefined") {
+    supabaseInsert("saidas", novaSaida);
+  }
 
   addHistorico("Saida", desc + " - " + valor + " MT", -valor);
   save();
@@ -1012,4 +1039,10 @@ function apagarSaida(i) {
     save();
     renderFinanceiro();
   }
+}
+
+// Sincronizacao automatica a cada 10 segundos
+if (typeof supabaseSync !== "undefined") {
+  supabaseSync();
+  setInterval(supabaseSync, 10000);
 }
