@@ -105,7 +105,8 @@
             <div class="topo"><div><h1>Relatorios</h1><p>Vendas, Top Produtos, DRE, Fiscal IVA</p></div><div><button class="btn-azul" onclick="window.print()">Imprimir / PDF</button><button class="btn-verde" onclick="exportarExcel()">Exportar Excel</button><button class="btn-verde" onclick="exportarBackup()">Backup</button></div></div>
             <div class="cards4"><div class="card"><b>Vendas Hoje</b><h2 id="r1">0 MT</h2></div><div class="card"><b>N. Vendas</b><h2 id="r2">0</h2></div><div class="card"><b>Lucro Estimado (DRE)</b><h2 id="r3">0 MT</h2></div><div class="card"><b>IVA (16%)</b><h2 id="r4">0 MT</h2></div></div>
             <div class="card"><h3>DRE - Demonstracao de Resultados</h3><p>Receita Total: <b id="dre-receita">0 MT</b> | Custo: <b id="dre-custo">0 MT</b> | IVA: <b id="dre-iva">0 MT</b> | Lucro Liquido: <b id="dre-lucro">0 MT</b> | Mes Anterior: <b id="dre-anterior">0 MT</b></p></div><br />
-            <div class="card"><table><thead><tr><th>Data</th><th>Itens</th><th>Pagamento</th><th>Total</th></tr></thead><tbody id="tabelaVendas"></tbody></table></div>
+            <div class="card"><h3>Vendas por Vendedor</h3><div id="vendasPorVendedor" style="margin-top:10px"></div></div><br />
+            <div class="card"><table><thead><tr><th>Data</th><th>Quem Vendeu</th><th>Itens</th><th>Pagamento</th><th>Total</th></tr></thead><tbody id="tabelaVendas"></tbody></table></div>
           </div>
           <div id="sec-fin" class="hidden">
             <div class="topo"><div><h1>Financas</h1><p>Entradas, saidas e lucro real</p></div><button class="btn-verde" onclick="addSaida()">+ Adicionar Saida</button></div>
@@ -124,7 +125,7 @@
           <div id="sec-fecho" class="hidden">
             <div class="topo"><div><h1>Fecho do Dia</h1><p>Fecha o caixa de hoje</p></div><button class="btn-azul" onclick="imprimirFecho()">Imprimir Fecho do Dia</button></div>
             <div class="cards4"><div class="card"><b>Total Vendido Hoje</b><h2 id="fecho-total">0 MT</h2></div><div class="card"><b>Dinheiro</b><h2 id="fecho-dinheiro">0 MT</h2></div><div class="card"><b>M-Pesa + e-Mola</b><h2 id="fecho-mpesa">0 MT</h2></div><div class="card"><b>Lucro do Dia</b><h2 id="fecho-lucro" style="color: green">0 MT</h2></div></div>
-            <div class="card"><h3>Resumo</h3><p>Numero de Vendas: <b id="fecho-qtd">0</b></p><p>Data: <b id="fecho-data"></b></p><p>Fechado por: <b id="fecho-por"></b></p><p>IVA 16%: <b id="fecho-iva">0 MT</b></p><p>Valor em Caixa para entregar: <b id="fecho-entregar" style="color: green">0 MT</b></p></div><br />
+            <div class="card"><h3>Resumo</h3><p>Numero de Vendas: <b id="fecho-qtd">0</b></p><p>Data: <b id="fecho-data"></b></p><p>Fechado por: <b id="fecho-por"></b></p><p>IVA 16%: <b id="fecho-iva">0 MT</b></p><p>Valor em Caixa para entregar: <b id="fecho-entregar" style="color: green">0 MT</b></p><div id="fechoPorVendedor" style="margin-top:10px"></div></div><br />
             <div><button class="btn-verde" onclick="confirmarFechoDia()">Fechar o Dia e Guardar no Historico</button><button class="btn-cinza" onclick="window.print()">Imprimir / PDF</button></div>
           </div>
           <div id="sec-hist" class="hidden">
@@ -144,7 +145,7 @@
     <div class="modal" id="modalFunc"><div class="box"><h3>Novo Funcionario - So Administrador Cria</h3><input id="fNome" placeholder="Nome completo do funcionario *" /><input id="fEmail" placeholder="Email do funcionario * Ex: joao@gmail.com" /><input id="fTel" placeholder="Numero de telefone * Ex: 879884258" /><input id="fCargo" placeholder="Cargo: Administrador / Operador de Caixa" /><input id="fSenha" type="password" placeholder="Senha do funcionario * Ex: 1234" /><label style="font-size: 13px">Foto - Escolher da galeria</label><input id="fFotoFile" type="file" accept="image/*" onchange="lerFotoFunc(event)" /><input id="fFoto" type="hidden" /><p style="font-size: 13px; color: #666">O funcionario vai entrar com NUMERO + SENHA.</p><button class="btn-verde" style="width: 100%" onclick="salvarFunc()">Criar Conta</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalFunc')">Cancelar</button></div></div>
     <div class="modal" id="modalEditFunc"><div class="box"><h3>Editar Funcionario - So Administrador</h3><input id="eNome" placeholder="Nome" /><input id="eEmail" placeholder="Email" /><input id="eTel" placeholder="Numero" /><input id="eSenha" type="password" placeholder="Senha" /><input id="eCargo" placeholder="Cargo" /><label style="font-size: 13px">Foto - Escolher da galeria</label><input id="eFotoFile" type="file" accept="image/*" onchange="lerFotoEditFunc(event)" /><input id="eFoto" type="hidden" /><button class="btn-verde" style="width: 100%" onclick="salvarEditFunc()">Guardar</button><button class="btn-cinza" style="width: 100%; margin-top: 6px" onclick="fechar('modalEditFunc')">Cancelar</button></div></div>
     <script src="supabase.js"></script>
-    <script src="app.js?v=8"></script>
+    <script src="app.js?v=9"></script>
     <script>
       let promptInstalar = null;
       window.addEventListener("beforeinstallprompt", (e) => {
