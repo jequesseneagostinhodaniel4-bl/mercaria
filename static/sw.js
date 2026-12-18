@@ -1,5 +1,5 @@
-const CACHE = "mercearia-v7";
-const FILES = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json"];
+const CACHE = "mercearia-v8";
+const FILES = ["./", "./index.html", "./style.css", "./app.js", "./supabase.js", "./manifest.json"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
@@ -27,13 +27,11 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   let url = e.request.url;
 
-  // Nao mexer no Supabase - deixa passar direto
   if (url.includes("supabase.co") || url.includes("supabase")) {
     return;
   }
 
-  // Para app.js e index.html - sempre vai buscar o novo na internet
-  if (url.includes("app.js") || url.includes("index.html")) {
+  if (url.includes("app.js") || url.includes("index.html") || url.includes("supabase.js")) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
   }
