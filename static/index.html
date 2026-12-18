@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mercearia - Visao Geral</title>
     <link rel="stylesheet" href="style.css?v=8" />
-    <link rel="manifest" href="manifest.json" />
+    <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#1d4ed8" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Mercearia" />
-    <link rel="apple-touch-icon" href="icon-192.jpg" />
-    <link rel="icon" type="image/jpeg" href="icon-192.jpg" />
+    <link rel="apple-touch-icon" href="/icon-192.jpeg" />
+    <link rel="icon" type="image/jpeg" href="/icon-192.jpeg" />
   </head>
   <body data-tema="azul">
     <div id="loginPage" class="login-box">
@@ -170,7 +170,7 @@
         }
       }
       if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("sw.js");
+        navigator.serviceWorker.register("/sw.js");
       }
       window.addEventListener("appinstalled", () => {
         let b = document.getElementById("btnInstalar");
